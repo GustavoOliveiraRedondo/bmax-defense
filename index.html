@@ -1,0 +1,1814 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMAX Defense — Tinta Higiênica</title>
+<meta name="description" content="BMAX Defense: aditivo antimicrobiano de alta performance com nanotecnologia de prata (Ag+). Adicione 1% à sua tinta à base d'água e proteja a parede pintada contra a proliferação de fungos, bactérias, mofo, bolor e algas, sem alterar cor, textura, rendimento ou cheiro.">
+<meta name="theme-color" content="#121650">
+<link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#080B2C; --navy-900:#0F1349; --navy-800:#171C63; --brand:#2E3192; --brand-500:#3D43C4;
+  --royal:#1E62D6; --violet:#1D3FA6; --paint:#F5B32A; --paint-ink:#1A1300; --ion:#5CCBFF; --ion-soft:#BFEAFF;
+  --paper:#F4F6FC; --white:#FFFFFF; --ink:#12152E; --muted:#555B7A; --line:#DDE2F0;
+  --ok:#1FA971; --bad:#D6455A;
+  --radius:20px; --shadow:0 24px 60px -24px rgba(15,19,73,.35);
+  --display:"Archivo",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif;
+  --wall:#E9E4DA;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);overflow-x:hidden}
+img,video,canvas,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.05;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--brand-500)}
+.eyebrow::before{content:"";width:16px;height:8px;border-radius:2px 5px 3px 6px;background:var(--paint);transform:rotate(-4deg)}
+.dark .eyebrow{color:var(--ion)}
+.h2{font-size:clamp(36px,5.4vw,72px);font-weight:900;font-stretch:80%;text-transform:uppercase;letter-spacing:-.005em;line-height:.94}
+.h2 em,.paint-hl{font-style:normal;color:var(--navy-950);background:url("assets/img/paint/faixa-amarelo.png") center/100% 100% no-repeat;padding:.04em .16em 0;margin:0 -.06em;display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.dark .h2 em{color:var(--navy-950)}
+.lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:640px}
+.dark .lead{color:#B9C0E8}
+section{position:relative}
+.sec{padding:clamp(72px,10vw,128px) 0}
+.sec-head{display:grid;gap:16px;margin-bottom:clamp(36px,5vw,56px)}
+.center{text-align:left;justify-items:start}
+.t-center{text-align:center;justify-items:center}
+.dark{background:url("assets/img/paint/latas-wall-08.png") 0 0/560px auto repeat,radial-gradient(1000px 640px at 78% 40%,#23298F 0%,transparent 62%),linear-gradient(160deg,var(--navy-950),var(--navy-900) 60%,#141A6A);color:#fff}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 26px;font:800 15px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:transform .2s, box-shadow .2s, background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:#16A34A;color:#fff;box-shadow:0 10px 24px -12px rgba(22,163,74,.8)}
+.btn-primary:hover{background:#12873D}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-brand{background:var(--paint);color:var(--paint-ink);box-shadow:0 10px 24px -12px rgba(245,179,42,.8)}
+.btn-brand:hover{background:#FFC444}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn svg{width:20px;height:20px}
+
+/* Progress + Nav */
+#progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:60;background:linear-gradient(90deg,var(--ion),var(--paint));transform-origin:0 50%;transform:scaleX(0)}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s, box-shadow .3s, padding .3s;padding:18px 0}
+.nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 30px -18px rgba(15,19,73,.5);padding:10px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.nav.scrolled .logo{color:var(--ink)}
+.logo .mk{width:40px;height:40px;color:#fff}
+.nav.scrolled .logo .mk{color:var(--brand)}
+.logo .wm{display:grid;gap:2px}
+.logo .wm svg{height:22px;width:auto}
+.logo .wm span{font:700 8.5px/1 var(--display);letter-spacing:.62em;padding-left:2px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font:600 14px/1 var(--body);color:rgba(255,255,255,.85);transition:color .2s}
+.nav.scrolled ul a{color:var(--muted)}
+.nav ul a:hover{color:var(--ion)}
+.nav.scrolled ul a:hover{color:var(--brand)}
+.nav .btn{padding:12px 18px;font-size:13px}
+.burger{display:none;background:none;border:0;color:#fff;padding:6px}
+.nav.scrolled .burger{color:var(--ink)}
+@media (max-width:1140px){
+  .nav ul{position:fixed;inset:64px 16px auto 16px;flex-direction:column;gap:0;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:10px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:.25s}
+  .nav ul.open{opacity:1;pointer-events:auto;transform:none}
+  .nav ul a{display:block;padding:14px;color:var(--ink)!important}
+  .burger{display:block}
+  .nav .btn span.t{display:none}
+}
+
+/* HERO */
+.hero{min-height:100svh;background:radial-gradient(1000px 640px at 78% 46%,#23298F 0%,transparent 62%),linear-gradient(160deg,var(--navy-950),var(--navy-900) 60%,#141A6A);color:#fff;overflow:hidden;display:flex;align-items:center;padding:120px 0 80px}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%}
+.hero{background:url("assets/img/paint/latas-wall-08.png") 0 0/560px auto repeat,radial-gradient(1000px 640px at 78% 40%,#23298F 0%,transparent 62%),linear-gradient(160deg,var(--navy-950),var(--navy-900) 60%,#141A6A) !important}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;pointer-events:none}
+.hero .wrap > *{pointer-events:auto}
+.hero h1{font-size:clamp(44px,7.4vw,98px);font-weight:900;font-stretch:80%;text-transform:uppercase;line-height:.92;margin:18px 0 22px}
+.hero h1 .s{display:block;font-size:.34em;font-stretch:100%;font-weight:800;letter-spacing:.02em;line-height:1.2;color:#C8CFF5;margin-bottom:8px}
+.hero h1 .s sup{font-size:.6em}
+.hero h1 .g{display:inline-block;color:var(--navy-950);background:url("assets/img/paint/faixa-amarelo.png") center/100% 100% no-repeat;padding:.06em .16em .02em;margin-left:-.12em;transform:rotate(-1.5deg);background-size:0% 100%;background-position:left center;animation:paintin 1.1s .5s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes paintin{to{background-size:100% 100%}}
+@media (prefers-reduced-motion:reduce){.hero h1 .g{animation:none;background-size:100% 100%}}
+@keyframes shine{to{background-position:-200% 0}}
+.hero .lead{color:#C3C9EE}
+.hero .lead b{color:#fff}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips{column-gap:22px !important;row-gap:8px !important}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#DCE1FA}
+.chip i{width:18px;height:18px;border-radius:50%;background:var(--paint);flex:none;display:grid;place-items:center}
+.chip i::before{content:"";width:7px;height:4px;border:2px solid var(--paint-ink);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.hero-note{font-size:12px;color:#8E96CC;margin-top:14px}
+.bottle-stage{position:relative;aspect-ratio:1/1.15;max-height:min(72vh,620px);justify-self:center;width:100%;max-width:min(100%,calc(min(72vh,620px)/1.15));display:grid;place-items:center;perspective:900px}
+.bottle-stage .halo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(92,203,255,.35),rgba(107,63,184,.18) 45%,transparent 70%);filter:blur(10px);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.8}}
+.orbit{position:absolute;width:88%;aspect-ratio:1;border-radius:50%;border:1px dashed rgba(92,203,255,.3);animation:spin 38s linear infinite}
+.orbit.o2{width:66%;animation-duration:26s;animation-direction:reverse;border-color:rgba(156,140,255,.3)}
+.orbit b{position:absolute;top:-17px;left:calc(50% - 17px);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 11px/1 var(--display);color:var(--navy-900);background:radial-gradient(circle at 35% 30%,#fff,var(--ion) 70%);box-shadow:0 0 24px var(--ion)}
+.orbit.o2 b{top:auto;bottom:-14px;width:28px;height:28px;left:calc(50% - 14px);font-size:9.5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit b{animation:spin 38s linear infinite reverse}
+.orbit.o2 b{animation:spin 26s linear infinite}
+.hero .eyebrow{color:var(--ion)}
+.hs{position:absolute;pointer-events:none;user-select:none}
+.hs-stroke{width:122%;left:-11%;top:30%;transform:rotate(-9deg);opacity:.92;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.hs-can{filter:drop-shadow(0 24px 30px rgba(0,0,0,.5)) brightness(.92)}
+.hs-can.c1{width:33%;left:-2%;bottom:13%;transform:rotate(-5deg)}
+.hs-can.c2{width:27%;right:-1%;bottom:15%;transform:rotate(4deg)}
+.hs-roller{width:40%;left:-8%;top:2%;transform:rotate(-10deg);filter:drop-shadow(0 20px 26px rgba(0,0,0,.45));animation:roll 7s ease-in-out infinite}
+@keyframes roll{50%{translate:6px -10px;rotate:3deg}}
+@media (prefers-reduced-motion:reduce){.hs-roller{animation:none}}
+#bottle{position:relative;z-index:2;width:min(58%,330px);transform-style:preserve-3d;transition:transform .15s ease-out;filter:drop-shadow(0 40px 50px rgba(0,0,0,.45));animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -14px}}
+.zap-counter{position:absolute;z-index:3;right:0;bottom:2%;background:rgba(8,11,44,.6);border:1px solid rgba(92,203,255,.35);border-radius:16px;padding:12px 16px;backdrop-filter:blur(8px);font-size:12px;color:#B9C0E8;line-height:1.3}
+.zap-counter strong{display:block;font:900 28px/1 var(--display);color:var(--ion)}
+.scroll-hint{position:absolute;left:50%;bottom:22px;translate:-50% 0;font-size:12px;color:#8E96CC;display:flex;flex-direction:column;align-items:center;gap:8px;letter-spacing:.12em;text-transform:uppercase}
+.scroll-hint span{width:22px;height:36px;border:2px solid #8E96CC;border-radius:12px;position:relative}
+.scroll-hint span::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--ion);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;text-align:left}
+  .bottle-stage{order:-1;max-width:min(300px,70vw);margin:0 auto -10px;width:100%}
+  .hero{padding-top:84px}
+  .hero .wrap{gap:8px}
+  .zap-counter{padding:8px 12px;font-size:11px;right:-8px}
+  .zap-counter strong{font-size:22px}
+  .chip{font-size:12.5px;padding:7px 12px}
+  .scroll-hint{display:none}
+}
+
+/* STATS */
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat{padding:38px 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat strong{display:block;font:900 clamp(40px,5vw,60px)/1 var(--display);font-stretch:85%;color:var(--brand)}
+.stat p{margin-top:10px;font-size:14.5px;color:var(--muted)}
+.stats small{display:block;text-align:center;font-size:12px;color:#8A90AE;padding:0 0 18px}
+@media (max-width:820px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line);padding:26px 16px}}
+
+/* PROBLEM — lens */
+.problem .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
+.lens-box{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3.3;box-shadow:var(--shadow);cursor:none;touch-action:none;user-select:none;background:var(--wall)}
+.lens-box .room{position:absolute;inset:0}
+.lens-box canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(circle var(--r,110px) at var(--x,50%) var(--y,50%),#000 96%,transparent 100%);mask-image:radial-gradient(circle var(--r,110px) at var(--x,50%) var(--y,50%),#000 96%,transparent 100%)}
+.lens-ring{position:absolute;left:var(--x,50%);top:var(--y,50%);width:calc(var(--r,110px)*2);height:calc(var(--r,110px)*2);translate:-50% -50%;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 2px rgba(15,19,73,.25),0 18px 40px rgba(0,0,0,.35),inset 0 0 30px rgba(92,203,255,.35);pointer-events:none}
+.lens-ring::after{content:"";position:absolute;right:-46px;bottom:-46px;width:64px;height:16px;background:linear-gradient(#2E3192,#171C63);border-radius:10px;transform:rotate(45deg);transform-origin:0 50%}
+.lens-tag{position:absolute;left:18px;top:18px;background:rgba(255,255,255,.92);border-radius:999px;padding:8px 14px;font:700 12.5px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--brand);display:flex;gap:8px;align-items:center}
+.lens-tag i{width:8px;height:8px;border-radius:50%;background:var(--bad);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;translate:0 -50%;width:22px;height:22px;display:grid;place-items:center;background:var(--brand);color:#fff;border-radius:50%;font-size:12px;z-index:1}
+.flow b{display:block;font:800 15px/1.2 var(--display);text-transform:uppercase;color:var(--brand)}
+.flow span{font-size:13.5px;color:var(--muted)}
+.released{display:flex;flex-wrap:wrap;gap:8px}
+.released span{padding:7px 12px;border-radius:999px;background:#FDECEF;color:#A3283C;font-size:13px;font-weight:600}
+.risks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(40px,6vw,72px)}
+.risk{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .25s, box-shadow .25s}
+.risk:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.risk .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#EEF0FF,#E6F6FF);color:var(--brand);margin-bottom:16px}
+.risk h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.risk p{font-size:14.5px;color:var(--muted)}
+@media (max-width:900px){.problem .grid{grid-template-columns:1fr}.risks{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.risks{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow div:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;translate:-50% 0;content:"↓"}}
+
+/* SOLUTION — compare */
+.solution{background:linear-gradient(180deg,var(--navy-900),var(--navy-950));overflow:hidden}
+.solution::before{content:none}
+.solution .wrap{position:relative}
+.compare-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:32px;align-items:center}
+.compare{position:relative;aspect-ratio:16/10.5;border-radius:26px;overflow:hidden;user-select:none;touch-action:pan-y;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);--pos:50%}
+.compare .side{position:absolute;inset:0}
+.compare .side.after{clip-path:inset(0 0 0 var(--pos))}
+.scene{position:absolute;inset:0;background:#D9D6D0 url("assets/img/comodo-vazio.jpg") center 55%/cover no-repeat}
+.lens-box .scene{background-image:url("assets/img/sala.jpg");background-position:center 40%}
+.scene::before{content:"";position:absolute;inset:0;background:var(--wall);mix-blend-mode:multiply;opacity:.85;transition:background .6s;-webkit-mask:linear-gradient(#000 62%,transparent 74%);mask:linear-gradient(#000 62%,transparent 74%)}
+.lens-box .scene::before{opacity:.35}
+.compare canvas{position:absolute;inset:0;width:100%;height:100%}
+.compare .lbl{position:absolute;top:16px;padding:9px 14px;border-radius:999px;font:800 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;z-index:3}
+.compare .lbl.l{left:16px;background:rgba(214,69,90,.95);color:#fff}
+.compare .lbl.r{right:16px;background:#fff;color:var(--brand)}
+.compare .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;z-index:4;pointer-events:none;box-shadow:0 0 18px rgba(92,203,255,.9)}
+.compare .handle::after{content:"◀ ▶";position:absolute;top:50%;left:50%;translate:-50% -50%;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--brand);display:grid;place-items:center;font-size:11px;letter-spacing:2px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.compare .shield-glow{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(92,203,255,.18) 45%,transparent 60%);background-size:250% 100%;animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:24px;backdrop-filter:blur(8px)}
+.panel h3{font-size:20px;font-weight:800;text-transform:uppercase;font-stretch:90%;margin-bottom:6px}
+.panel p{font-size:14.5px;color:#B9C0E8}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 10px}
+.sw{aspect-ratio:1;border-radius:14px;border:3px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);transition:transform .2s,border-color .2s;position:relative}
+.sw:hover{transform:scale(1.07)}
+.sw[aria-pressed=true]{border-color:var(--ion);transform:scale(1.07)}
+.sw[aria-pressed=true]::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;font-weight:900;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.color-name{font:700 13px/1.3 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ion)}
+.panel ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.panel li{display:flex;gap:10px;font-size:14.5px;color:#DDE1F7}
+.panel li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--paint);color:var(--navy-950);font-size:11px;font-weight:900}
+.illus-note{font-size:12px;color:#7F88C2;margin-top:12px}
+@media (max-width:900px){.compare-grid{grid-template-columns:1fr}.compare{aspect-ratio:4/3.4}}
+
+/* HOW — steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden;transition:transform .25s, box-shadow .25s}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.step .n{font:900 64px/1 var(--display);font-stretch:80%;color:transparent;-webkit-text-stroke:1.5px #C8CDEB;position:absolute;right:16px;top:10px}
+.step .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand-500),var(--violet));color:#fff;margin-bottom:18px}
+.step h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.step p{font-size:14.5px;color:var(--muted)}
+.dose{display:inline-block;margin-top:12px;padding:6px 10px;border-radius:8px;background:#EEF0FF;color:var(--brand);font:800 13px/1 var(--display)}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* MECHANISM */
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(56px,8vw,96px)}
+.mech-vis{position:relative;aspect-ratio:1;border-radius:28px;background:radial-gradient(circle at 50% 45%,#1E2580,var(--navy-950) 75%);overflow:hidden;box-shadow:var(--shadow)}
+.mech-vis svg{width:100%;height:100%}
+.tabs{display:grid;gap:10px;margin-top:22px}
+.tab{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;transition:border-color .2s, box-shadow .2s, transform .2s}
+.tab:hover{transform:translateX(4px)}
+.tab b{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#EEF0FF;color:var(--brand);font:900 18px/1 var(--display)}
+.tab h4{font-size:16px;font-weight:800;margin:2px 0 4px}
+.tab p{font-size:14px;color:var(--muted);display:none}
+.tab[aria-selected=true]{border-color:var(--brand-500);box-shadow:0 14px 30px -18px rgba(46,49,146,.6)}
+.tab[aria-selected=true] b{background:linear-gradient(135deg,var(--brand-500),var(--violet));color:#fff}
+.tab[aria-selected=true] p{display:block}
+/* svg states */
+.fx{opacity:0;transition:opacity .5s}
+.mech-vis[data-step="1"] .fx1,.mech-vis[data-step="2"] .fx2,.mech-vis[data-step="3"] .fx3,.mech-vis[data-step="4"] .fx4{opacity:1}
+.mech-vis[data-step="1"] .membrane{stroke-dasharray:14 10;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-48}}
+.mech-vis[data-step="2"] .prot{fill:#6B6F8C}
+.mech-vis[data-step="4"] .dna{stroke:#6B6F8C;stroke-dasharray:6 8}
+.ros{animation:ros 1.4s ease-in-out infinite}
+@keyframes ros{50%{opacity:.25;transform:scale(1.3)}}
+.ion-g circle{animation:ionfloat 3s ease-in-out infinite}
+@keyframes ionfloat{50%{transform:translateY(-8px)}}
+@media (max-width:900px){.mech{grid-template-columns:1fr}.mech-vis{max-width:520px;width:100%;margin:0 auto}}
+
+/* PROOF */
+.proof{}
+.proof.dark .lab{background:#fff;color:var(--ink)}
+.problem .h2{font-size:clamp(32px,4.2vw,54px)}
+.proof.dark .badge{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.proof.dark .badge b{color:#fff}
+.proof.dark .badge span{color:#B9C0E8}
+.proof.dark .badge .ic{background:var(--paint);color:var(--navy-950)}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.lab{border-radius:26px;padding:clamp(22px,3vw,34px);background:linear-gradient(160deg,#F4F6FF,#fff);border:1px solid var(--line);display:grid;gap:18px;align-content:start}
+.lab .tag{justify-self:start;padding:7px 12px;border-radius:8px;background:var(--paint);color:var(--navy-950);font:800 12px/1 var(--display);letter-spacing:.08em}
+.lab h3{font-size:clamp(22px,2.5vw,30px);font-weight:850;font-stretch:90%;text-transform:uppercase}
+.lab .big{font:900 clamp(54px,7vw,84px)/.9 var(--display);font-stretch:80%;color:var(--brand)}
+.lab .big small{font-size:.32em;font-stretch:100%;color:var(--muted);display:block;margin-top:8px;font-weight:700;letter-spacing:.02em}
+.lab .fine{font-size:12.5px;color:#7A809E}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end;height:150px;padding-top:12px;border-bottom:2px solid var(--line)}
+.timeline > div{display:flex;justify-content:center;align-self:end}
+.timeline i{display:block;width:16px;border-radius:8px 8px 0 0;background:linear-gradient(var(--bad),#F08A9A);height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.timeline i.b{background:linear-gradient(var(--brand-500),var(--ion))}
+.tl-legend{display:flex;gap:16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.tl-legend span{display:inline-flex;align-items:center;gap:6px}
+.tl-legend span::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c)}
+.timeline-labels{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;font-size:11.5px;color:#8A90AE;text-align:center}
+.tl-pair{display:flex;gap:4px;align-items:end;height:130px}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.badge{display:flex;gap:14px;align-items:center;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--paper)}
+.badge .ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--brand);box-shadow:0 6px 16px -8px rgba(46,49,146,.5)}
+.badge b{display:block;font:800 15px/1.2 var(--display)}
+.badge span{font-size:13px;color:var(--muted)}
+@media (max-width:900px){.proof-grid{grid-template-columns:1fr}.badges{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.badges{grid-template-columns:1fr}}
+
+/* COMPARISON */
+.vs{display:grid;grid-template-columns:1.2fr 1fr 1fr;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.vs > div{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;font-size:15px;min-width:0}
+.vs .h{font:800 14px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:22px}
+.vs .h.bm{background:linear-gradient(135deg,var(--brand),var(--violet));color:#fff}
+.vs .h.cm{background:#F0F1F6;color:var(--muted)}
+.vs .k{font-weight:700;color:var(--ink)}
+.vs .c{color:var(--muted);background:#FAFAFC}
+.vs .b{background:linear-gradient(90deg,#F3F4FF,#F7F3FF);color:var(--brand);font-weight:700}
+.vs .y::before,.vs .x::before{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;font-weight:900}
+.vs .y::before{content:"✓";background:var(--paint);color:var(--navy-950)}
+.vs .x::before{content:"✕";background:#B4B8CC}
+.vs > div:nth-last-child(-n+3){border-bottom:0}
+@media (max-width:640px){.vs{grid-template-columns:1fr 1fr}.vs .k{grid-column:1/-1;background:var(--paper);padding:12px 16px 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;border-bottom:0}.vs .hk{display:none}.vs > div{padding:12px 16px;font-size:14px}.vs > div:nth-last-child(-n+3){border-bottom:1px solid var(--line)}.vs > div:nth-last-child(-n+2){border-bottom:0}}
+
+/* MARCAS — prateleira */
+.brands{background:#fff;overflow:hidden}
+.brands::before{content:"";position:absolute;inset:0;background:url("assets/img/paint/latas-wall.png") 0 0/520px auto repeat;opacity:.05;pointer-events:none}
+.shelf{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2vw,28px);padding:0 10px}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:16px;border-radius:4px;background:linear-gradient(#E7EAF4,#C9CFE2);box-shadow:0 18px 30px -16px rgba(15,19,73,.45)}
+.shelf figure{position:relative;margin:0;flex:0 1 auto;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.shelf{--k:.72}
+@media (max-width:1180px){.shelf{--k:.58}}
+.shelf figure img{display:block;height:calc(var(--h) * var(--k));width:auto;max-width:none;filter:drop-shadow(0 14px 14px rgba(15,19,73,.25))}
+.shelf figure:hover{transform:translateY(-10px)}
+.shelf .tag{position:absolute;left:50%;top:-6px;translate:-50% -100%;white-space:nowrap;padding:7px 11px;border-radius:999px;background:var(--brand);color:#fff;font:800 11px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;opacity:0;transition:opacity .25s, translate .25s}
+.shelf figure:hover .tag,.shelf figure:focus-within .tag{opacity:1;translate:-50% -112%}
+.shelf .hero-fr{z-index:2}
+.shelf .hero-fr img{filter:drop-shadow(0 24px 24px rgba(15,19,73,.4))}
+.shelf .hero-fr .tag{opacity:1;background:var(--paint);color:var(--paint-ink)}
+.brand-note{position:relative;max-width:760px;margin:44px auto 0;padding:0 20px;text-align:center;font-size:12.5px;color:#7A809E}
+@media (max-width:900px){.shelf{flex-wrap:wrap;row-gap:46px}.shelf::after{display:none}.shelf figure{padding-bottom:12px;border-bottom:12px solid #D6DBEA}.shelf{--k:.6}.shelf .tag{font-size:9.5px;padding:5px 8px}.shelf .hero-fr .tag{left:0;translate:0 -100%}}
+
+/* AMBIENTES */
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px}
+.filters button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:11px 18px;font:700 14px/1 var(--body);color:var(--muted);transition:.2s}
+.filters button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.envs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.env{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3.2;background:#ddd;transition:opacity .35s, transform .35s}
+.env img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.env:hover img{transform:scale(1.08)}
+.env .cap{position:absolute;inset:auto 0 0 0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(8,11,44,.88));color:#fff}
+.env .cap b{display:block;font:800 17px/1.15 var(--display)}
+.env .cap span{font-size:13px;color:#D0D5F2;display:block;max-height:0;overflow:hidden;transition:max-height .35s}
+.env:hover .cap span,.env:focus-within .cap span{max-height:60px}
+.env.hide{display:none}
+.env.featured{grid-column:span 2;aspect-ratio:auto}
+.env.featured img{position:absolute;inset:0;object-position:50% 30%}
+@media (max-width:900px){.envs{grid-template-columns:1fr 1fr}.env .cap span{max-height:60px}}
+
+/* VIDEOS */
+.videos{overflow:hidden}
+.reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;scrollbar-width:thin;scrollbar-color:var(--brand-500) transparent}
+.reel{flex:0 0 clamp(220px,24vw,270px);scroll-snap-align:start;position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 20px 40px -20px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.1)}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 50%,rgba(8,11,44,.85));border:0;color:#fff;transition:opacity .3s}
+.reel .play i{width:66px;height:66px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,.6);display:grid;place-items:center;transition:transform .2s}
+.reel .play:hover i{transform:scale(1.1)}
+.reel .play em{position:absolute;left:16px;right:16px;bottom:16px;font:800 15px/1.2 var(--display);font-style:normal;text-align:left;text-transform:uppercase}
+.reel.playing .play{opacity:0;pointer-events:none}
+.reel-nav{display:flex;gap:10px}
+.reel-nav button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:18px}
+.reel-nav button:hover{background:rgba(255,255,255,.1)}
+.vids-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+
+/* SHARED */
+.res-big{font:900 clamp(48px,6vw,72px)/.9 var(--display);font-stretch:85%}
+.res-big small{font-size:.3em;font-weight:700;font-stretch:100%;display:block;color:#B9C0E8;margin-top:8px}
+@keyframes pop{from{transform:scale(0) translateY(10px)}}
+
+/* MICROORGANISMS */
+.micro-head{margin-top:clamp(40px,6vw,72px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 30px}
+.micro-head b{font:850 clamp(22px,2.6vw,30px)/1.05 var(--display);font-stretch:90%;text-transform:uppercase}
+.micro-head span{max-width:520px;color:var(--muted);font-size:15px}
+.risks.micro{margin-top:22px}
+.risk .kind{display:inline-block;padding:5px 10px;border-radius:999px;background:#EEF0FF;color:var(--brand);font:800 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.risk .kind.f{background:#F3ECFF;color:var(--violet)}
+.risk h3 i{font-style:italic;font-weight:800}
+
+/* PROTECTION CARD */
+.guard{display:flex;flex-wrap:wrap;gap:8px}
+.guard button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:11px 16px;font:800 14px/1 var(--display);letter-spacing:.03em;color:var(--muted);transition:.2s}
+.guard button:hover{border-color:var(--brand-500);color:var(--brand)}
+.guard button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 18px -8px rgba(46,49,146,.6)}
+.guard-txt{min-height:48px;font-size:15.5px;color:var(--ink);padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.lab h4{font:800 14px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.keep{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.keep li{display:grid;justify-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:#fff;border:1px solid var(--line);font:700 13px/1.1 var(--body);text-align:center}
+.keep li::before{content:"✓";width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--paint);color:var(--navy-950);font-size:12px;font-weight:900}
+.keep li small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+@media (max-width:420px){.keep{grid-template-columns:1fr 1fr}}
+
+/* PACKS (apresentações) */
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.pk{display:grid;grid-template-rows:auto 1fr;border-radius:28px;overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .3s}
+.pk:hover{transform:translateY(-6px)}
+.pk-vis{position:relative;background:radial-gradient(420px 220px at 50% 100%,rgba(92,203,255,.28),transparent 70%),linear-gradient(160deg,var(--brand),var(--navy-900) 75%);aspect-ratio:16/10}
+.pk-vis svg{position:absolute;inset:0;width:100%;height:100%}
+.pk-vis .pk-badge{position:absolute;left:18px;bottom:16px;z-index:1;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font:800 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.pk-tilt{animation:pour 3.2s ease-in-out infinite}
+@keyframes pour{0%,100%{transform:rotate(-8deg)}45%,70%{transform:rotate(6deg)}}
+.pdrop{animation:pdrop 1.6s cubic-bezier(.5,0,1,1) infinite;opacity:0}
+@keyframes pdrop{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(var(--fall,46px));opacity:0}}
+.stream{stroke-dasharray:6 10;animation:stream .6s linear infinite;opacity:.9}
+@keyframes stream{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion:reduce){.pk-tilt,.pdrop,.ripple,.stream{animation:none}.stream{stroke-dasharray:none}}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 1.6s ease-out infinite}
+@keyframes ripple{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.pk-body{padding:clamp(22px,3vw,32px);display:grid;gap:14px;align-content:start}
+.pk-body .eyebrow{color:var(--royal)}
+.pk-body h3{font:900 clamp(34px,4vw,48px)/.95 var(--display);font-stretch:80%;text-transform:uppercase;color:var(--brand)}
+.pk-body .for{font-size:17px;color:var(--ink)}
+.pk-body .for b{color:var(--brand)}
+.pk-body ul{list-style:none;display:grid;gap:8px}
+.pk-body li{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--muted)}
+.pk-body li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--paint);color:var(--navy-950);font-size:11px;font-weight:900}
+.pk-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:6px;padding-top:18px;border-top:1px dashed var(--line)}
+.ship{display:inline-flex;align-items:center;gap:8px;font:800 14px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--ok)}
+.pk-b2b{margin-top:22px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding:clamp(20px,3vw,28px) clamp(22px,3vw,34px);border-radius:24px;background:linear-gradient(135deg,var(--navy-900),#1C1470);color:#fff}
+.pk-b2b b{display:block;font:850 22px/1.1 var(--display);text-transform:uppercase}
+.pk-b2b span{color:#B9C0E8;font-size:15px}
+.pk-note{margin-top:14px;text-align:center;font-size:13px;color:var(--muted)}
+@media (max-width:820px){.packs{grid-template-columns:1fr}}
+
+/* LEAD FORM */
+.lead-form{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(22px,4vw,48px);margin-top:36px;padding:clamp(22px,3.5vw,40px);border-radius:26px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);scroll-margin-top:90px}
+.lf-intro h3{font:850 clamp(26px,3vw,36px)/1.02 var(--display);font-stretch:90%;text-transform:uppercase;margin:12px 0}
+.lf-intro p{color:#B9C0E8;font-size:15.5px}
+.lf-intro ul{list-style:none;display:grid;gap:10px;margin-top:20px}
+.lf-intro li{display:flex;gap:10px;align-items:center;font-size:15px}
+.lf-intro li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--paint);color:var(--navy-950);font-size:12px;font-weight:900}
+.lf{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff;color:var(--ink);border-radius:22px;padding:clamp(18px,2.5vw,28px)}
+.lf .full{grid-column:1/-1}
+.lf [hidden]{display:none}
+.lf label{display:grid;gap:6px;font:700 13px/1.2 var(--body);color:var(--ink)}
+.lf input,.lf select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:500 15px/1.2 var(--body);color:var(--ink);background:#fff;transition:border-color .2s, box-shadow .2s}
+.lf input:focus,.lf select:focus{outline:0;border-color:var(--brand-500);box-shadow:0 0 0 4px rgba(61,67,196,.15)}
+.lf input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 4px rgba(214,69,90,.12)}
+.lf fieldset{border:0;padding:0;margin:0}
+.lf legend{font:700 13px/1.2 var(--body);margin-bottom:6px}
+.lf .seg{display:flex;background:#EEF0FF;border-radius:14px;padding:4px;gap:4px}
+.lf .seg label{flex:1;display:block;cursor:pointer}
+.lf .seg input{position:absolute;opacity:0;pointer-events:none;width:1px}
+.lf .seg span{display:block;text-align:center;border-radius:10px;padding:12px;font:700 14px/1 var(--body);color:var(--muted);transition:.2s}
+.lf .seg input:checked + span{background:#fff;color:var(--brand);box-shadow:0 4px 12px rgba(46,49,146,.18)}
+.lf .seg input:focus-visible + span{outline:2px solid var(--brand-500);outline-offset:2px}
+.lf .btn{justify-self:start}
+.lf .fine{font-size:12.5px;color:var(--muted)}
+.lf .msg{font-size:14px;font-weight:700}
+.lf .msg.err{color:var(--bad)}
+.lf .msg.ok{color:var(--ok)}
+@media (max-width:900px){.lead-form{grid-template-columns:1fr}}
+@media (max-width:520px){.lf{grid-template-columns:1fr}}
+
+/* HOW TO USE */
+.use{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.use-list{display:grid;gap:14px;counter-reset:u}
+.use-list li{list-style:none;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.use-list li::before{counter-increment:u;content:counter(u);width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand-500),var(--violet));color:#fff;font:900 22px/1 var(--display)}
+.use-list b{display:block;font:800 17px/1.2 var(--display);margin:4px 0}
+.use-list span{font-size:14.5px;color:var(--muted)}
+.use ol{padding:0;margin:0}
+/* new flowchart */
+.flow2{position:relative;background:#fff;border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);padding:clamp(20px,3.5vw,40px);overflow:hidden}
+.f-nodes{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;z-index:1}
+.f-track{position:absolute;left:calc(clamp(20px,3.5vw,40px) + 10%);right:calc(clamp(20px,3.5vw,40px) + 10%);top:calc(clamp(20px,3.5vw,40px) + 37px);height:4px;border-radius:4px;background:#E3E6F3;z-index:0}
+.f-track i{position:absolute;inset:0 auto 0 0;width:0;border-radius:4px;background:linear-gradient(90deg,var(--brand-500),var(--ion));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.f-node{border:0;background:none;padding:0;display:grid;justify-items:center;text-align:center;gap:4px;color:var(--muted)}
+.f-ic{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid var(--line);color:#8A90B8;transition:.35s;margin-bottom:8px;position:relative}
+.f-ic svg{width:38px;height:38px}
+.f-node.done .f-ic{border-color:var(--brand-500);color:var(--brand-500)}
+.f-node[aria-selected=true] .f-ic{background:linear-gradient(135deg,var(--brand-500),var(--violet));border-color:transparent;color:#fff;transform:scale(1.1);box-shadow:0 14px 30px -10px rgba(61,67,196,.7)}
+.f-node[aria-selected=true] .f-ic::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(92,203,255,.6);animation:ring 1.8s infinite}
+.f-n{font:900 12px/1 var(--display);letter-spacing:.12em;color:var(--brand-500)}
+.f-node b{font:800 15px/1.15 var(--display);color:var(--ink)}
+.f-node small{font-size:12.5px}
+.f-stage{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(24px,4vw,40px);padding-top:clamp(24px,4vw,40px);border-top:1px dashed var(--line)}
+.f-visual{border-radius:22px;background:radial-gradient(circle at 50% 40%,#F6F7FF,#ECEEFA);aspect-ratio:420/260;overflow:hidden}
+.f-visual svg{width:100%;height:100%}
+.sc{opacity:0;transition:opacity .45s}
+.flow2[data-i="0"] .sc0,.flow2[data-i="1"] .sc1,.flow2[data-i="2"] .sc2,.flow2[data-i="3"] .sc3,.flow2[data-i="4"] .sc4{opacity:1}
+/* 0 shake */
+.shake{transform-box:fill-box;transform-origin:50% 90%}
+.flow2[data-i="0"] .shake{animation:shake .55s ease-in-out infinite}
+@keyframes shake{25%{transform:rotate(-8deg) translateY(-4px)}75%{transform:rotate(8deg) translateY(-4px)}}
+.flow2[data-i="0"] .motion{animation:blink .55s infinite}
+/* 1 drops + swirl */
+.dp{transform-box:fill-box;opacity:0}
+.flow2[data-i="1"] .dp{animation:drop 1.5s ease-in infinite}
+.flow2[data-i="1"] .dp.d2{animation-delay:.5s}
+.flow2[data-i="1"] .dp.d3{animation-delay:1s}
+@keyframes drop{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}85%{opacity:1;transform:translate(0,52px)}100%{opacity:0;transform:translate(0,60px) scale(.4)}}
+.swirl{transform-box:fill-box;transform-origin:center}
+.flow2[data-i="1"] .swirl{animation:wobble 1.1s ease-in-out infinite}
+@keyframes wobble{50%{transform:scaleX(-1)}}
+/* 2 strokes + roller */
+.st{transform-box:fill-box;transform-origin:50% 0}
+.roller{transform:translate(364px,170px)}
+.flow2[data-i="2"] .st{animation:stroke 5s ease-in-out infinite}
+.flow2[data-i="2"] .s2{animation-delay:.8s}.flow2[data-i="2"] .s3{animation-delay:1.6s}.flow2[data-i="2"] .s4{animation-delay:2.4s}.flow2[data-i="2"] .s5{animation-delay:3.2s}
+@keyframes stroke{0%{transform:scaleY(0)}16%,92%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:1}}
+.flow2[data-i="2"] .roller{animation:roll 4s linear infinite}
+@keyframes roll{0%{transform:translate(68px,120px)}10%{transform:translate(68px,190px)}20%{transform:translate(142px,120px)}30%{transform:translate(142px,190px)}40%{transform:translate(216px,120px)}50%{transform:translate(216px,190px)}60%{transform:translate(290px,120px)}70%{transform:translate(290px,190px)}80%{transform:translate(364px,120px)}90%,100%{transform:translate(364px,170px)}}
+.spark circle{transform-box:fill-box;transform-origin:center}
+.flow2[data-i="2"] .spark circle{animation:twinkle 1.6s ease-in-out infinite}
+.flow2[data-i="2"] .spark circle:nth-child(2n){animation-delay:.5s}.flow2[data-i="2"] .spark circle:nth-child(3n){animation-delay:1s}
+@keyframes twinkle{50%{transform:scale(.3);opacity:.3}}
+/* 3 evaporation + clock */
+.vap circle{transform-box:fill-box;transform-origin:center}
+.flow2[data-i="3"] .vap circle{animation:vap 2.2s ease-out infinite}
+.flow2[data-i="3"] .vap circle:nth-child(2){animation-delay:.35s}.flow2[data-i="3"] .vap circle:nth-child(3){animation-delay:.7s}.flow2[data-i="3"] .vap circle:nth-child(4){animation-delay:1.05s}.flow2[data-i="3"] .vap circle:nth-child(5){animation-delay:1.4s}.flow2[data-i="3"] .vap circle:nth-child(6){animation-delay:1.75s}
+@keyframes vap{0%{transform:translateY(0) scale(1);opacity:.95}100%{transform:translateY(-60px) scale(.4);opacity:0}}
+.hand{transform-origin:0 0}
+.flow2[data-i="3"] .hand{animation:spin 2.4s linear infinite}
+/* 4 ions + microbes */
+.ions4 circle{transform-box:fill-box;transform-origin:center}
+.flow2[data-i="4"] .ions4 circle{animation:ionup 2s ease-out infinite}
+.flow2[data-i="4"] .ions4 circle.b{animation-delay:1s}
+@keyframes ionup{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-46px);opacity:0}}
+.glowline{filter:drop-shadow(0 0 8px #5CCBFF)}
+.flow2[data-i="4"] .glowline{animation:blink 2s ease-in-out infinite}
+.mic{transition:opacity .4s}
+.flow2[data-i="4"] .mic{animation:fadeMic 3s ease-in-out infinite}
+@keyframes fadeMic{0%,30%{opacity:1}70%,100%{opacity:.25}}
+.xs path{opacity:1}
+.flow2[data-i="4"] .xs{animation:xin 3s ease-in-out infinite}
+@keyframes xin{0%,25%{opacity:0;transform:scale(.6)}45%,100%{opacity:1;transform:none}}
+.xs{transform-box:fill-box;transform-origin:center}
+.f-chips{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.f-chips li{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink);animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+.f-chips li::before{content:"✓";width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--paint);color:var(--navy-950);font-size:10px;font-weight:900}
+.f-chips li:nth-child(2){animation-delay:.08s}.f-chips li:nth-child(3){animation-delay:.16s}
+.f-bar{height:4px;border-radius:4px;background:#E3E6F3;margin-top:18px;overflow:hidden;opacity:0;transition:opacity .3s}
+.f-bar.on{opacity:1}
+.f-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand-500),var(--ion))}
+.f-bar.on i{animation:fbar var(--dur,4.5s) linear forwards}
+@keyframes fbar{to{width:100%}}
+.f-tag{display:inline-block;padding:7px 12px;border-radius:8px;background:#EEF0FF;color:var(--brand);font:800 12px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.f-copy h3{font-size:clamp(24px,3vw,34px);font-weight:850;font-stretch:90%;text-transform:uppercase;margin:14px 0 10px}
+.f-copy p{color:var(--muted);font-size:16px;min-height:5em}
+.f-ctrl{display:flex;gap:10px;margin-top:20px;align-items:center;flex-wrap:wrap}
+.f-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;color:var(--brand)}
+.f-btn:hover{border-color:var(--brand-500)}
+.f-play{border:0;border-radius:999px;padding:14px 20px;background:var(--brand);color:#fff;font:800 13px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.f-play[aria-pressed=true]{background:var(--violet)}
+.care{margin-top:22px}
+@media (max-width:820px){
+  .f-stage{grid-template-columns:1fr}
+  .f-node b,.f-node small{display:none}
+  .f-ic{width:54px;height:54px;margin-bottom:4px}
+  .f-ic svg{width:28px;height:28px}
+  .f-track{top:calc(clamp(20px,3.5vw,40px) + 25px)}
+  .f-nodes{gap:4px}
+}
+.care{margin-top:18px;padding:16px 18px;border-radius:16px;background:#FFF7E8;border:1px solid #F5DDAE;font-size:13.5px;color:#7A5A1A}
+@media (max-width:900px){.use{grid-template-columns:1fr}}
+
+/* RESELLER */
+.resell{overflow:hidden}
+.resell::before{content:none}
+.resell .wrap{position:relative}
+.rs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rs{padding:22px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);transition:background .25s, transform .25s}
+.rs:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.rs b{display:block;font:800 16px/1.2 var(--display);text-transform:uppercase;margin:12px 0 6px}
+.rs p{font-size:14px;color:#B9C0E8}
+.rs .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(92,203,255,.15);color:var(--ion)}
+.price-compare{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-top:36px;padding:clamp(22px,3vw,34px);border-radius:26px;background:#fff;color:var(--ink)}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:200px 1fr 90px;gap:12px;align-items:center;font-size:14px}
+.bar .tr{height:16px;border-radius:999px;background:#EEF0F6;overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:999px;background:#B4B8CC;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar.bm .tr i{background:linear-gradient(90deg,var(--brand-500),var(--ion))}
+.bar.bm{font-weight:700;color:var(--brand)}
+.bar strong{font:800 15px/1 var(--display);text-align:right}
+.pc-cta{display:grid;gap:14px;justify-items:start;max-width:280px}
+.pc-cta .res-big{color:var(--brand)}
+.pc-cta .res-big small{color:var(--muted)}
+@media (max-width:900px){.rs-grid{grid-template-columns:1fr 1fr}.price-compare{grid-template-columns:1fr}}
+@media (max-width:560px){.rs-grid{grid-template-columns:1fr}.bar{grid-template-columns:1fr 70px}.bar .tr{grid-column:1/-1;grid-row:2}}
+
+/* paint accents */
+.deco{position:absolute;pointer-events:none;z-index:0;filter:drop-shadow(0 18px 24px rgba(15,19,73,.25))}
+.deco-roller{width:clamp(90px,10vw,150px);right:max(10px,calc((100vw - 1180px)/2 - 90px));top:14px;transform:rotate(18deg)}
+@media (max-width:1300px){#comprar .deco-roller{top:auto;bottom:24px;right:14px;transform:rotate(-12deg)}}
+.deco-stroke{height:clamp(50px,6vw,80px);width:auto;left:-40px;top:clamp(56px,8vw,100px);opacity:.9;transform:rotate(-3deg)}
+.sec > .wrap{position:relative;z-index:1}
+@media (max-width:900px){.deco-roller{width:90px;top:18px;right:8px}.deco-stroke{height:40px;top:30px}}
+
+.sec.paper-wall{background:url("assets/img/paint/latas-wall-05.png") 0 0/560px auto repeat,var(--paper)}
+
+
+/* compositions (frasco + latas + rolo), the hero's language */
+.comp{position:relative;pointer-events:none}
+.comp img{position:absolute;filter:drop-shadow(0 22px 26px rgba(0,0,0,.42))}
+.rs-comp{position:absolute;right:0;top:-18px;width:min(40%,440px);aspect-ratio:1.5}
+.rs-comp .a{width:30%;left:4%;bottom:0;transform:rotate(-6deg)}
+.rs-comp .b{width:34%;left:30%;bottom:4%;z-index:2}
+.rs-comp .c{width:28%;right:6%;bottom:0;transform:rotate(5deg)}
+.rs-comp .st{width:110%;left:-5%;bottom:24%;transform:rotate(-7deg);filter:none;opacity:.95}
+.rs-comp .r{width:30%;right:-4%;top:-6%;transform:rotate(16deg);z-index:3}
+.final .stack img.can{position:absolute;right:-8%;bottom:-10%;width:30%;transform:rotate(5deg);filter:drop-shadow(0 20px 30px rgba(0,0,0,.5));z-index:2}
+.final .stack img.rl{position:absolute;right:-10%;top:-16%;width:34%;transform:rotate(14deg);filter:drop-shadow(0 20px 26px rgba(0,0,0,.45));z-index:2}
+.final .stack img.fr{z-index:3}
+.how-comp{position:absolute;right:0;top:-10px;width:min(34%,380px);aspect-ratio:1.3}
+.how-comp .f{width:44%;left:28%;bottom:0;z-index:2}
+.how-comp .r{width:46%;left:-2%;top:0;transform:rotate(-14deg)}
+.how-comp .c{width:34%;right:0;bottom:2%;transform:rotate(6deg)}
+.how-comp .st{width:120%;left:-10%;bottom:30%;transform:rotate(-6deg);filter:none}
+.sec-head{position:relative}
+.sec-head:has(.comp) > :not(.comp){max-width:58%}
+@media (max-width:900px){.sec-head:has(.comp) > :not(.comp){max-width:none}}
+@media (max-width:900px){.rs-comp,.how-comp{display:none}.final .stack img.rl{width:26%;right:-2%}.final .stack img.can{right:-2%}}
+
+/* FAQ */
+.faq{max-width:860px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 22px;transition:box-shadow .25s}
+.faq details[open]{box-shadow:var(--shadow)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font:800 17px/1.3 var(--display);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:#EEF0FF;color:var(--brand);display:grid;place-items:center;font-size:20px;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq details p{padding:0 0 20px;color:var(--muted);font-size:15px}
+
+/* FINAL CTA */
+.final{overflow:hidden}
+.final-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.final h2{font-size:clamp(38px,6vw,76px);font-weight:900;font-stretch:80%;text-transform:uppercase;line-height:.95}
+.final img.fam{border-radius:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.final .stack{position:relative}
+.final .stack img.fr{position:absolute;left:-14%;bottom:-12%;width:44%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
+.contact-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media (max-width:900px){.final-grid{grid-template-columns:1fr}.final .stack{max-width:520px;margin:0 auto 30px}.final .stack img.fr{left:auto;right:-4%;width:36%}}
+
+/* FOOTER */
+footer{background:var(--navy-950);color:#9AA2D6;padding:56px 0 100px;font-size:14px}
+.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+footer .logo{color:#fff;margin-bottom:16px}
+footer .logo .mk{color:#fff}
+footer h5{font:800 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ion)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:36px;padding-top:22px;font-size:12px;color:#6E76AE;display:grid;gap:8px}
+@media (max-width:800px){.ft{grid-template-columns:1fr}}
+
+/* Floating WA */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:55;width:62px;height:62px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(18,161,80,.7);transition:transform .2s;text-decoration:none}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:ring 2s infinite}
+@keyframes ring{to{transform:scale(1.6);opacity:0}}
+.wa-float svg{width:32px;height:32px}
+.wa-bubble{position:fixed;right:90px;bottom:30px;z-index:55;background:#fff;color:var(--ink);padding:10px 14px;border-radius:14px 14px 4px 14px;box-shadow:var(--shadow);font-size:13.5px;font-weight:600;opacity:0;transform:translateY(8px);transition:.4s;pointer-events:none}
+.wa-bubble.show{opacity:1;transform:none}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+:focus-visible{outline:3px solid var(--ion);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---- photo bands + mixed cans ---- */
+.band{position:relative;min-height:clamp(300px,34vw,440px);display:grid;align-content:center;background-size:cover;background-repeat:no-repeat;overflow:hidden}
+.band>.wrap{justify-self:stretch}
+.band-t{margin:0;font:900 clamp(34px,5.2vw,74px)/.95 var(--display);text-transform:uppercase;letter-spacing:-.01em;max-width:62%}
+.band-t small{display:block;margin-top:14px;font:600 clamp(14px,1.3vw,17px)/1.45 var(--body);text-transform:none;letter-spacing:0;max-width:440px}
+.band-verde{background-image:url("assets/img/rolo-verde.jpg");background-position:center 55%}
+.band-verde .band-t{color:var(--navy-950)}
+.band-verde .band-t em{font-style:normal;background:var(--paint);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.band-verde .band-t small{color:#1F2A44}
+.band-preto{background-image:url("assets/img/rolo-preto.jpg");background-position:center 52%}
+.band-preto .band-t{color:#fff}
+.band-preto .band-t small{color:#D9DCE6}
+.sec.videos.dark{background:linear-gradient(180deg,rgba(10,14,52,.88),rgba(10,14,52,.62) 50%,rgba(10,14,52,.9)),url("assets/img/rolo-azul.jpg") center/cover no-repeat,#0B0F3A}
+.sec.resell.dark{background:linear-gradient(90deg,#0B0F3A 0%,rgba(11,15,58,.94) 30%,rgba(11,15,58,.6) 58%,rgba(11,15,58,.25) 100%),linear-gradient(180deg,rgba(11,15,58,0) 55%,rgba(11,15,58,.55) 100%),url("assets/img/rolo-ouro.jpg") right top/auto 100% no-repeat,#0B0F3A}
+.resell .sec-head{max-width:60%}
+.final .stack img.can{width:22%;right:-4%}
+.final .stack img.can2{position:absolute;right:16%;bottom:-12%;width:20%;transform:rotate(-4deg);filter:drop-shadow(0 20px 30px rgba(0,0,0,.5));z-index:1}
+.faq-cans{position:absolute;left:max(10px,calc((100vw - 1180px)/2 - 120px));top:120px;width:170px;pointer-events:none}
+.faq-cans img{position:absolute;filter:drop-shadow(0 18px 22px rgba(15,19,73,.28))}
+.faq-cans img:first-child{width:150px;transform:rotate(-7deg)}
+.faq-cans img:last-child{width:84px;left:96px;top:150px;transform:rotate(6deg)}
+@media (max-width:1300px){.faq-cans{display:none}}
+@media (max-width:900px){
+  .band{min-height:320px}.band-t{max-width:100%}
+  .band-verde{background-position:62% 50%}.band-preto{background-position:30% 50%}
+  .resell .sec-head{max-width:none}
+  .sec.resell.dark{background:linear-gradient(180deg,rgba(11,15,58,.55),rgba(11,15,58,.85)),url("assets/img/rolo-ouro.jpg") 70% center/cover no-repeat,#0B0F3A}
+  .final .stack img.can2{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bm-mark" viewBox="352 62 375 375"><g fill="currentColor"><path d="M389.98 231.51C404.79 231.51 416.84 219.46 416.84 204.65 416.84 189.84 404.79 177.79 389.98 177.79 375.17 177.79 363.12 189.84 363.12 204.65 363.12 219.46 375.17 231.51 389.98 231.51Z"/><path d="M406.49 163.9C410.47 168.06 416.37 173.3 423.99 179.47L425.48 180.72 428.82 183.94 431.67 187.35 433.98 190.87 435.76 194.51 436.99 198.19 437.69 201.96 437.86 205.35 437.86 206.01C437.86 206.01 437.39 210.14 437.39 210.14L436.72 213C435.8 216.26 433.7 222.05 430.47 230.23L429.18 233.76 428.17 237.1 427.45 240.28 426.98 243.4 426.8 246.4 426.89 249.35 427.27 252.2 427.94 254.99 428.92 257.73 430.18 260.35 431.59 262.67 433.78 265.52 436.31 268.12 439.16 270.46 442.32 272.52 445.72 274.25 449.28 275.61 452.97 276.6 456.29 277.15 459.87 277.39 462.22 277.35 465.7 276.97 469.1 276.22 472.39 275.1 475.07 273.87 477.6 272.4 480.02 270.68 482.29 268.73 484.4 266.56 486.3 264.21 488.05 261.64 489.57 258.97C492.77 252.8 494 246.2 493.23 239.32L492.68 236.19 491.62 232.78 490.08 229.45 488.09 226.27 485.64 223.17 482.83 220.26 477.67 215.81 468.09 208.77 465.31 206.53 462.9 204.3 460.81 202.04 459.02 199.75 457.55 197.42 455.91 193.9 454.94 190.44 454.62 188.3 454.5 186.09 454.59 183.78 455.27 179.06 457.16 171.48 462.33 156.16 462.87 154.45 463.77 151.1 464.4 147.83 464.76 144.64 464.85 141.53 464.79 140.01 464.45 137.02 463.84 134.14 462.94 131.37 461.98 129.13 460.82 126.96 459.47 124.89 457.96 122.92C449.89 113.21 439.46 109.07 426.93 110.59 420.73 111.35 415.1 113.84 410.21 118.01 400.55 126.23 396.82 136.61 399.14 148.87 400.28 154.91 402.76 159.96 406.5 163.88Z"/><path d="M424.27 330.67C409.45 330.67 397.39 342.73 397.39 357.55 397.39 372.37 409.45 384.43 424.27 384.43 439.09 384.43 451.15 372.37 451.15 357.55 451.15 342.73 439.09 330.67 424.27 330.67Z"/><path d="M654.7 172.09C669.51 172.09 681.56 160.04 681.56 145.23 681.56 130.42 669.51 118.37 654.7 118.37 639.89 118.37 627.84 130.42 627.84 145.23 627.84 160.04 639.89 172.09 654.7 172.09Z"/><path d="M473.18 184.49 474.07 188.2 475.54 192.27 477.12 195.5 479 198.49 481.17 201.23 483.6 203.7 486.56 206.07 489.05 207.66 491.66 209 494.43 210.11 497.3 210.97 500.27 211.58 503.31 211.93 506.42 212.03 507.95 211.99C514.9 211.67 521.23 209.43 526.77 205.34L528.66 203.82 531.09 201.34 533.26 198.45 535.11 195.2 536.64 191.61 538.1 186.76 539.37 180.07 540.67 168.24 541.21 164.73 541.94 161.51 542.84 158.58 543.94 155.88 545.2 153.48 547.44 150.28 549.94 147.72 551.65 146.36 553.53 145.13 555.56 144.06 559.96 142.29 567.48 140.12 583.37 136.93 586.82 136.12 590.06 135.12 593.11 133.93 595.96 132.55 598.58 130.97 600.99 129.19 603.17 127.22 605.13 125.05 606.6 123.08 607.89 120.99 609 118.8 609.95 116.5C614.32 104.66 612.69 93.54 605.1 83.46 601.34 78.46 596.36 74.84 590.31 72.68 578.36 68.43 567.5 70.4 558.05 78.53 553.39 82.54 550.25 87.21 548.73 92.42 547.12 97.95 545.53 105.68 544 115.36L543.66 117.28 542.53 121.81 541.01 125.98 539.13 129.74 536.87 133.1 534.3 136.01 531.38 138.51 528.52 140.35 524.14 142.34 521.32 143.2C518.03 144.03 511.97 145.11 503.27 146.4L499.57 147.05 496.19 147.85 493.05 148.81 490.12 149.96 487.41 151.31 484.92 152.86 482.62 154.64 480.55 156.61 478.67 158.84 477.02 161.25 476.14 162.81 474.67 166.07 473.57 169.56 472.87 173.18 472.56 177.87 472.61 179.76 473.18 184.47Z"/><path d="M505.17 125.33C519.96 125.33 531.99 113.3 531.99 98.51 531.99 83.72 519.96 71.69 505.17 71.69 490.38 71.69 478.35 83.72 478.35 98.51 478.35 113.3 490.38 125.33 505.17 125.33Z"/><path d="M688.98 271.27C674.17 271.27 662.13 283.32 662.13 298.12 662.13 312.92 674.18 324.97 688.98 324.97 703.78 324.97 715.83 312.92 715.83 298.12 715.83 283.32 703.78 271.27 688.98 271.27Z"/><path d="M672.48 338.89C668.49 334.73 662.59 329.49 654.96 323.31L653.49 322.07 650.12 318.81 647.28 315.41 644.97 311.89 643.19 308.25 641.96 304.6 641.26 300.81 641.09 297.41 641.11 296.73 641.57 292.62 642.24 289.76C643.16 286.5 645.26 280.71 648.49 272.52L649.78 268.99 650.77 265.66 651.51 262.44 651.98 259.35 652.16 256.32 652.16 254.85C652.16 254.85 651.92 251.96 651.92 251.96L651.39 249.12 650.56 246.36 649.42 243.64 648.31 241.57 646.33 238.63 643.95 235.87 641.23 233.38 638.23 231.19 634.93 229.28 630.56 227.41 626.92 226.33 622.66 225.56 619.08 225.32 616.73 225.36 613.25 225.74 609.85 226.49 606.56 227.61 603.89 228.84 601.34 230.32 598.93 232.04 596.66 234 594.58 236.15 592.65 238.53 590.91 241.08 589.39 243.75C586.19 249.92 584.96 256.52 585.73 263.41L585.96 265 587.04 269.13 588.45 272.44 590.34 275.68 592.67 278.79 596.14 282.48 601.31 286.93 610.9 293.98 613.66 296.21 616.08 298.44 618.17 300.69 619.95 302.99 621.41 305.28 623.06 308.8 624.04 312.28 624.37 314.45 624.48 316.68 624.48 317.81C624.48 317.81 624.28 320.16 624.28 320.16L623.73 323.67 621.84 331.27 616.67 346.61 616.13 348.32 615.23 351.67 614.6 354.93 614.23 358.14 614.15 361.24 614.21 362.77 614.54 365.73 615.16 368.64 616.06 371.41 617.02 373.65 618.18 375.83 619.54 377.92 621.04 379.87C628.03 388.27 636.78 392.51 647.13 392.51 648.74 392.51 650.39 392.41 652.08 392.2 658.29 391.44 663.91 388.95 668.81 384.78 678.47 376.56 682.2 366.17 679.88 353.92 678.74 347.87 676.26 342.82 672.52 338.9Z"/><path d="M719.6 205.99C717.31 193.52 710.18 185.12 698.42 181.01 692.62 178.98 687.01 178.61 681.76 179.89 676.19 181.25 668.71 183.74 659.54 187.28L657.75 187.94 653.26 189.23 648.88 189.99 644.7 190.24 640.68 189.97 636.87 189.2 633.25 187.91 629.67 186.03 626.33 183.58 624.18 181.57C621.84 179.17 617.88 174.47 612.39 167.56L611.18 166.09 608.79 163.39 606.4 161 603.97 158.92 601.5 157.11 598.95 155.58 596.32 154.33 593.63 153.38 590.8 152.7 587.88 152.33 585.55 152.26 584.65 152.28 581.08 152.64 577.56 153.43 574.09 154.63 570.67 156.25 566.66 158.78 563.72 161.17 561.01 163.88 558.19 167.44 556.29 170.48 554.77 173.63 553.95 175.81 553.03 179.16 552.47 182.88 552.34 185.84 552.38 187.3 552.66 190.25 553.21 193.18 554.04 196.09 555.12 198.91 556.46 201.7 558.02 204.36C561.77 210.21 566.86 214.57 573.21 217.34L573.93 217.64 577.04 218.66 580.59 219.34 584.23 219.55 586.09 219.48 589.98 219.01 594.91 217.85 601.32 215.6 612.2 210.81 615.51 209.53 618.67 208.55 621.65 207.87 624.5 207.47 627.24 207.36 627.94 207.38 631.73 207.81 635.62 208.96 637.63 209.86 639.59 210.96 641.54 212.3 644.29 214.53 649.91 219.94 660.6 232.07 663.03 234.66 665.51 236.96 668.05 239 670.66 240.76 673.35 242.26 676.1 243.46 678.91 244.37 681.75 244.98 684.17 245.26 686.62 245.34 689.11 245.21 691.55 244.88C703.97 242.74 712.77 235.78 717.7 224.18L717.7 224.18C720.14 218.43 720.78 212.31 719.62 206Z"/><path d="M605.68 318.31 604.78 314.59 603.31 310.54 601.73 307.33 599.86 304.34 597.69 301.6 595.26 299.13 592.3 296.76 589.83 295.19 587.2 293.84 584.43 292.73 581.57 291.87 578.62 291.27 575.56 290.91 572.45 290.81 570.95 290.86C564 291.18 557.67 293.41 552.11 297.51L550.27 299.01 547.82 301.5 545.65 304.39 543.79 307.64 542.27 311.22 540.81 316.09 539.55 322.76 538.25 334.58 537.71 338.09 536.98 341.3 536.08 344.23 534.98 346.92 533.72 349.34 531.49 352.52 528.99 355.09 527.27 356.45 525.42 357.67 523.38 358.74 518.97 360.51 511.47 362.67 495.61 365.86 492.16 366.67 488.9 367.67 485.87 368.85 483.02 370.23 480.38 371.82 477.98 373.59 475.79 375.57 473.84 377.73 472.39 379.68 471.09 381.78 469.96 383.99 469.02 386.27C464.65 398.11 466.28 409.22 473.87 419.3L473.87 419.3C477.63 424.29 482.61 427.91 488.66 430.06 492.75 431.51 496.71 432.24 500.52 432.24 507.86 432.24 514.68 429.56 520.9 424.2 525.56 420.19 528.69 415.52 530.21 410.31 531.82 404.78 533.4 397.06 534.93 387.37L535.27 385.47 536.39 380.95 537.9 376.8 539.82 373 542.06 369.66 544.64 366.75 547.54 364.26 550.37 362.43 554.77 360.43 557.59 359.58C560.84 358.75 566.9 357.67 575.62 356.37L579.32 355.72 582.72 354.92 585.86 353.95 588.77 352.79 591.49 351.44 593.97 349.89 596.27 348.12 598.33 346.15 600.23 343.91 601.86 341.5 603.16 339.12 604.53 335.81 605.51 332.31 606.11 328.66 606.3 324.92 606.19 322.06 605.69 318.27Z"/><path d="M469.1 338.07 471.48 340.59 473.89 342.83 476.34 344.77 478.87 346.45 481.45 347.83 484.12 348.93 486.86 349.74 489.74 350.26 492.66 350.47 496.19 350.32 499.76 349.74 503.3 348.73 507.57 346.91 511.64 344.48 514.64 342.17 517.41 339.54 520.2 336.23 522.18 333.27 523.83 330.14 525.11 326.9 526.04 323.54 526.6 319.82 526.73 316.86 526.69 315.39 526.41 312.46 525.85 309.51 525.02 306.62 523.93 303.77 522.59 300.99 521.03 298.33C517.28 292.49 512.18 288.13 505.86 285.37L505.09 285.04 501.14 283.82 497.56 283.27 494.83 283.16 492.96 283.23 489.09 283.7 484.13 284.87 477.72 287.12 466.84 291.9 463.53 293.18 460.4 294.16 457.42 294.84 454.54 295.24 451.81 295.35 447.91 295.01 444.45 294.14 442.41 293.34 440.44 292.34 438.49 291.11 434.76 288.2 429.12 282.77 418.43 270.64 416 268.06 413.52 265.76 410.96 263.71 408.34 261.94 405.67 260.47 402.92 259.27 400.11 258.36 397.25 257.75 394.85 257.47 392.37 257.39 389.9 257.52 387.46 257.84C375.03 259.98 366.23 266.96 361.31 278.56L361.31 278.56C358.87 284.31 358.23 290.43 359.39 296.75 361.7 309.22 368.83 317.62 380.59 321.72 386.39 323.74 392 324.12 397.26 322.83 402.84 321.46 410.32 318.97 419.47 315.43L421.31 314.76 425.78 313.47 430.16 312.71 434.34 312.46 438.4 312.74 442.18 313.51 445.78 314.78 448.8 316.32 452.73 319.13 454.89 321.15C457.22 323.53 461.18 328.23 466.68 335.15L469.1 338.03Z"/><path d="M573.78 377.42C558.97 377.42 546.93 389.47 546.93 404.27 546.93 419.07 558.98 431.12 573.78 431.12 588.58 431.12 600.63 419.07 600.63 404.27 600.63 389.47 588.58 377.42 573.78 377.42Z"/></g></symbol><symbol id="bm-word" viewBox="80 500 920 225"><g fill="currentColor"><path d="M243.88 609.62C254.53 614.36 262.67 620.82 268.29 629 273.91 637.19 276.72 646.61 276.72 657.26 276.72 668.7 273.41 678.81 266.81 687.59 260.2 696.37 250.68 703.23 238.25 708.16 225.82 713.09 211.22 715.56 194.45 715.56L97.32 715.56C92.62 715.56 88.81 711.75 88.81 707.05L88.81 516.93C88.81 512.23 92.62 508.42 97.32 508.42L188.53 508.42C205.1 508.42 219.45 510.79 231.58 515.52 243.71 520.25 253.03 526.87 259.54 535.35 266.05 543.83 269.31 553.6 269.31 564.64 269.31 573.52 267.14 581.61 262.8 588.91 258.46 596.21 252.15 602.13 243.86 606.66L243.86 609.62ZM149.19 556.36 149.19 586.84 188.55 586.84C195.25 586.84 200.34 585.51 203.79 582.85 207.24 580.19 208.97 576.39 208.97 571.46 208.97 566.53 207.24 563.03 203.79 560.36 200.34 557.7 195.25 556.37 188.55 556.37L149.19 556.37ZM194.46 667.62C201.56 667.62 206.99 666.24 210.74 663.48 214.48 660.72 216.36 656.67 216.36 651.35 216.36 646.03 214.48 641.93 210.74 639.07 206.99 636.21 201.57 634.78 194.46 634.78L149.19 634.78 149.19 667.63 194.46 667.63Z"/><path d="M344.63 715.56 302.93 715.56C298.27 715.56 294.48 711.78 294.48 707.11L294.48 516.86C294.48 512.2 298.26 508.41 302.93 508.41L368.58 508.41C372.22 508.41 375.45 510.74 376.6 514.2L420.55 646.69 423.51 646.69 467.17 514.21C468.31 510.75 471.55 508.41 475.19 508.41L540.24 508.41C544.9 508.41 548.69 512.19 548.69 516.86L548.69 707.11C548.69 711.77 544.91 715.56 540.24 715.56L497.95 715.56C493.29 715.56 489.5 711.78 489.5 707.11L489.5 590.68 486.54 590.68 451.63 709.49C450.57 713.09 447.27 715.55 443.53 715.55L399.34 715.55C395.6 715.55 392.3 713.09 391.24 709.5L356.04 590.67 353.08 590.67 353.08 707.1C353.08 711.76 349.3 715.55 344.63 715.55Z"/><path d="M776.81 715.56 723.59 715.56C721.45 715.56 719.57 714.17 718.94 712.13L710.11 683.48C709.48 681.44 707.6 680.05 705.46 680.05L637.48 680.05C635.34 680.05 633.46 681.44 632.83 683.48L624 712.13C623.37 714.17 621.49 715.56 619.35 715.56L567.32 715.56C563.98 715.56 561.63 712.27 562.72 709.12L630.4 511.71C631.07 509.74 632.92 508.42 635 508.42L709.13 508.42C711.21 508.42 713.06 509.74 713.73 511.71L781.41 709.12C782.49 712.28 780.15 715.56 776.81 715.56ZM669.99 563.76 652.11 621.67C651.14 624.8 653.48 627.97 656.76 627.97L686.18 627.97C689.46 627.97 691.8 624.8 690.83 621.67L672.95 563.76 669.99 563.76Z"/><path d="M849.53 715.56 790.98 715.56C789.01 715.56 787.76 713.44 788.71 711.71L843.91 611.45C844.33 610.68 844.34 609.75 843.92 608.97L791.9 512.24C790.97 510.51 792.22 508.42 794.18 508.42L856.27 508.42C857.27 508.42 858.18 508.99 858.61 509.89L888.98 573.22 891.94 573.22 923.19 509.86C923.63 508.97 924.53 508.41 925.52 508.41L984.07 508.41C986.03 508.41 987.28 510.51 986.35 512.23L934.63 608.37C934.21 609.14 934.22 610.07 934.63 610.84L989.85 711.7C990.8 713.43 989.55 715.54 987.57 715.54L925.48 715.54C924.5 715.54 923.61 714.99 923.17 714.12L889.56 648.07 886.6 648.07 851.82 714.15C851.37 715 850.49 715.54 849.52 715.54Z"/></g></symbol></svg>
+<div id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="BMAX Defense — início">
+      <svg class="mk" aria-hidden="true"><use href="#bm-mark"/></svg>
+      <span class="wm"><svg viewBox="0 0 920 225" aria-hidden="true"><use href="#bm-word"/></svg><span>DEFENSE</span></span>
+    </a>
+    <nav aria-label="Seções">
+      <ul id="menu">
+        <li><a href="#problema">O problema</a></li>
+        <li><a href="#solucao">Solução</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#comprovacao">Comprovação</a></li>
+        <li><a href="#comprar">Comprar</a></li>
+        <li><a href="#revenda">Revenda</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a class="btn btn-primary" href="#comprar" aria-label="Comprar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span class="t">Comprar</span></a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+<!-- HERO -->
+<section class="hero" id="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Linha profissional · Alta performance</span>
+      <h1 class="rv d1"><span class="s">Transforme qualquer tinta<sup>*</sup> em</span>uma tinta <span class="g">higiênica</span></h1>
+      <p class="lead rv d2">Basta adicionar <b>1% de BMAX Defense</b> à sua tinta à base d'água para <b>proteger a parede pintada contra a proliferação de fungos, bactérias, mofo, bolor e algas</b> — sem cheiro e sem alterar cor, textura ou rendimento.</p>
+      <div class="hero-ctas rv d3">
+        <a class="btn btn-primary" href="#comprar">Quero proteger minha casa</a>
+        <a class="btn btn-ghost" href="#solucao">Ver a diferença</a>
+      </div>
+      <div class="chips rv d3">
+        <span class="chip"><i></i>Eficácia testada · normas internacionais</span>
+        <span class="chip"><i></i>Nanotecnologia de prata</span>
+        <span class="chip"><i></i>Sem cheiro</span>
+        <span class="chip"><i></i>Não altera cor, textura ou rendimento</span>
+      </div>
+      <p class="hero-note">*Tintas à base d'água. Mova o cursor (ou toque) no fundo para liberar íons de prata.</p>
+    </div>
+    <div class="bottle-stage rv d2" id="stage">
+      <img class="hs hs-stroke" src="assets/img/paint/faixa-azul.png" alt="" aria-hidden="true">
+      <img class="hs hs-can c1" src="assets/img/paint/suvinil-36.png" alt="" aria-hidden="true">
+      <img class="hs hs-can c2" src="assets/img/paint/coral-18.png" alt="" aria-hidden="true">
+      <img class="hs hs-roller" src="assets/img/paint/rolo-3d.png" alt="" aria-hidden="true">
+      <img id="bottle" src="assets/img/frasco.png" alt="Frasco do BMAX Defense — aditivo antimicrobiano para tintas" width="640" height="1007">
+      <div class="zap-counter" aria-live="polite"><strong id="zapCount">0</strong>contatos com<br>íons Ag+ agora</div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span>Role</div>
+</section>
+
+<!-- STATS -->
+<section class="stats" aria-label="Dados">
+  <div class="wrap">
+    <div class="stat rv"><strong data-count="90" data-suffix="%">0</strong><p>do nosso tempo é passado em ambientes fechados</p></div>
+    <div class="stat rv d1"><strong data-count="1200" data-prefix="+">0</strong><p>espécies de fungos já identificadas em edificações</p></div>
+    <div class="stat rv d2"><strong data-count="75" data-prefix="até " data-suffix="%">0</strong><p>mais risco de sintomas respiratórios e asma em ambientes úmidos com mofo</p></div>
+    <div class="stat rv d3"><strong data-count="40" data-prefix="30–" data-suffix="%">0</strong><p>das residências têm problemas de umidade e mofo</p></div>
+  </div>
+  <small>Fonte: Organização Mundial da Saúde (OMS) — diretrizes de qualidade do ar interno: umidade e mofo.</small>
+</section>
+
+<!-- PROBLEM -->
+<section class="sec problem" id="problema">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <div class="lens-box" id="lens" role="img" aria-label="Parede aparentemente limpa que, sob a lupa, revela bactérias, esporos e fungos">
+          <div class="room scene" style="--wall:#F1EADF"></div>
+          <canvas id="lensCanvas"></canvas>
+          <div class="lens-ring"></div>
+          <span class="lens-tag"><i></i>Passe a lupa na parede</span>
+        </div>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:0">
+          <span class="eyebrow rv">O perigo que você não vê</span>
+          <h2 class="h2 rv d1">O mofo que você vê <em>não é o único problema</em></h2>
+          <p class="lead rv d2">Uma parede pode parecer limpa e, mesmo assim, abrigar fungos e bactérias. Eles se multiplicam com a umidade e soltam partículas no ar <b>antes</b> de qualquer mancha aparecer.</p>
+        </div>
+        <div class="flow rv d2">
+          <div><b>Superfície</b><span>Crescem na tinta, no reboco e na poeira</span></div>
+          <div><b>Ar</b><span>Liberam partículas e toxinas</span></div>
+          <div><b>Pessoa</b><span>Inalação e contato com a pele</span></div>
+        </div>
+        <p class="rv d3" style="font-weight:700;margin-bottom:10px">O que é liberado no ambiente:</p>
+        <div class="released rv d3"><span>Esporos</span><span>Micotoxinas</span><span>Endotoxinas</span><span>Alérgenos</span><span>Compostos voláteis</span></div>
+      </div>
+    </div>
+
+    <div class="micro-head">
+      <b class="rv">4 microrganismos comuns em superfícies</b>
+      <span class="rv d1">BMAX Defense protege a parede pintada contra a proliferação de fungos, bactérias, mofo, bolor e algas.</span>
+    </div>
+    <div class="risks micro">
+      <article class="risk rv"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="3"/><circle cx="14" cy="7" r="3"/><circle cx="11" cy="13" r="3"/><circle cx="17" cy="13" r="3"/><circle cx="8" cy="18" r="3"/><circle cx="14" cy="19" r="2.6"/></svg></div><span class="kind">Bactéria</span><h3><i>Staphylococcus aureus</i></h3><p>Comum em superfícies de contato frequente, como paredes, portas e interruptores.</p></article>
+      <article class="risk rv d1"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="8.5" width="14" height="7" rx="3.5"/><path d="M5 10L2 8M5 14l-3 2M19 10l3-2M19 14l3 2M9 8.5L8 5M15 8.5l1-3.5M9 15.5L8 19M15 15.5l1 3.5"/></svg></div><span class="kind">Bactéria</span><h3><i>Escherichia coli</i></h3><p>Presente em cozinhas, banheiros e áreas de grande circulação.</p></article>
+      <article class="risk rv d2"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="9" width="12" height="6" rx="3"/><path d="M15 12c2 0 2-2.5 3.5-2.5S20 12 22 12"/></svg></div><span class="kind">Bactéria</span><h3><i>Pseudomonas aeruginosa</i></h3><p>Prefere ambientes úmidos, como banheiros, lavanderias e áreas de serviço.</p></article>
+      <article class="risk rv d3"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 22V11"/><circle cx="12" cy="8" r="3"/><circle cx="12" cy="3" r="1.2"/><circle cx="16.5" cy="5" r="1.2"/><circle cx="7.5" cy="5" r="1.2"/><circle cx="17.5" cy="9.5" r="1.2"/><circle cx="6.5" cy="9.5" r="1.2"/></svg></div><span class="kind f">Fungo · bolor</span><h3><i>Aspergillus niger</i></h3><p>Fungo filamentoso que forma manchas escuras em paredes, tetos e cantos úmidos.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="sec solution dark" id="solucao">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">A solução</span>
+      <h2 class="h2 rv d1">Mais do que bonita. <em>É higiênica.</em></h2>
+      <p class="lead rv d2">BMAX Defense cria uma barreira antimicrobiana ativa no filme seco da tinta. Arraste a linha para comparar e escolha a cor da sua parede.</p>
+    </div>
+    <div class="compare-grid">
+      <div class="compare rv" id="compare">
+        <div class="side before">
+          <div class="scene"></div>
+          <canvas id="moldCanvas" aria-hidden="true"></canvas>
+        </div>
+        <div class="side after">
+          <div class="scene"></div>
+          <canvas id="cleanCanvas" aria-hidden="true"></canvas>
+          <div class="shield-glow"></div>
+        </div>
+        <span class="lbl l">Tinta comum</span>
+        <span class="lbl r">Com BMAX Defense</span>
+        <div class="handle"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar parede com tinta comum e com BMAX Defense" id="compareRange">
+      </div>
+      <div class="panel rv d2">
+        <h3>Escolha a cor</h3>
+        <p>BMAX Defense funciona em qualquer cor e marca de tinta à base d'água.</p>
+        <div class="swatches" id="swatches" role="group" aria-label="Cores de parede"></div>
+        <div class="color-name" id="colorName">Areia · cor inalterada</div>
+        <ul>
+          <li>Não altera cor, brilho, textura ou rendimento</li>
+          <li>Protege contra fungos, bactérias, mofo, bolor e algas</li>
+          <li>Proteção prolongada: de 3 a 5 anos em ambientes internos</li>
+          <li>Sem cheiro — ideal para quartos e cozinhas</li>
+        </ul>
+        <p class="illus-note">Ilustração: representa a diferença entre uma superfície sem proteção em ambiente úmido e uma superfície tratada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAIXA: rolo verde -->
+<section class="band band-verde" aria-label="Pinte como sempre">
+  <div class="wrap"><p class="band-t">Misture. Pinte. <em>Pronto.</em><small>Sem equipamento, sem mudar a sua tinta, sem mudar o seu jeito de pintar.</small></p></div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="comp how-comp" aria-hidden="true"><img class="st" src="assets/img/paint/faixa-amarelo.png" alt=""><img class="r" src="assets/img/paint/rolo-3d.png" alt=""><img class="c" src="assets/img/paint/suvinil-classica.png" alt=""><img class="f" src="assets/img/frasco.png" alt=""></div>
+      <span class="eyebrow rv">Como funciona</span>
+      <h2 class="h2 rv d1">Você pinta. <em>A nanotecnologia protege.</em></h2>
+      <p class="lead rv d2">Sem equipamento especial e sem mudar nada na sua pintura. É só misturar e pintar como sempre.</p>
+    </div>
+    <div class="steps">
+      <article class="step rv"><span class="n">01</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v4l-4 7a4 4 0 0 0 3.5 6h5A4 4 0 0 0 18 14l-4-7V3"/><path d="M7.5 13h9"/></svg></div><h3>Agite e adicione</h3><p>Agite o frasco e adicione na lata de tinta, sobre o peso total.</p><span class="dose">1% p/p</span></article>
+      <article class="step rv d1"><span class="n">02</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M21 3l-9 9"/></svg></div><h3>Misture bem</h3><p>Misture até a completa dispersão. Depois siga a diluição indicada pelo fabricante.</p></article>
+      <article class="step rv d2"><span class="n">03</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="2"/><path d="M18 6h3v5h-9v3M10 14h4v7h-4z"/></svg></div><h3>Pinte normalmente</h3><p>Pincel, rolo ou pistola. A água evapora e a tinta forma um filme seco contínuo.</p></article>
+      <article class="step rv d3"><span class="n">04</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Proteção ativa</h3><p>Os íons de prata ficam presos na resina e seguem agindo na superfície pintada.</p></article>
+    </div>
+
+    <div class="mech">
+      <div class="mech-vis rv" id="mechVis" data-step="1">
+        <svg viewBox="0 0 400 400" role="img" aria-labelledby="mechTitle">
+          <title id="mechTitle">Como o íon de prata age sobre a bactéria</title>
+          <defs>
+            <radialGradient id="ionG" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#5CCBFF"/><stop offset="1" stop-color="#2A8FD8"/></radialGradient>
+            <linearGradient id="bacG" x1="0" x2="1"><stop offset="0" stop-color="#2D6BC9"/><stop offset="1" stop-color="#6B3FB8"/></linearGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="4"/></filter>
+          </defs>
+          <g opacity=".5" stroke="#5CCBFF" stroke-width="1.4" fill="none">
+            <path d="M88 170c-30-8-40-30-60-34M90 230c-30 6-38 28-60 30M312 170c30-8 40-30 60-34M312 230c30 6 38 28 60 30M150 132c-6-30-26-40-30-62M250 132c6-30 26-40 30-62M150 268c-6 30-26 40-30 62M250 268c6 30 26 40 30 62"/>
+          </g>
+          <rect class="membrane" x="88" y="130" width="224" height="140" rx="70" fill="url(#bacG)" stroke="#9FDBFF" stroke-width="6"/>
+          <rect x="102" y="144" width="196" height="112" rx="56" fill="#152066" opacity=".55"/>
+          <path class="dna" d="M130 200c12-24 24 24 36 0s24 24 36 0 24 24 36 0 24 24 36 0" fill="none" stroke="#9CF0C9" stroke-width="4" stroke-linecap="round"/>
+          <g class="prot" fill="#F7B955"><circle cx="140" cy="168" r="8"/><circle cx="262" cy="166" r="9"/><circle cx="160" cy="236" r="7"/><circle cx="246" cy="234" r="8"/><circle cx="205" cy="160" r="6"/></g>
+          <!-- fx1: membrane breaks -->
+          <g class="fx fx1"><path d="M190 128l6 -12 8 14 6-10" stroke="#FF6B81" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M96 196l-14 4 12 8" stroke="#FF6B81" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M300 236l14 8-14 6" stroke="#FF6B81" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <!-- fx2: proteins blocked -->
+          <g class="fx fx2" stroke="#FF6B81" stroke-width="3.5" stroke-linecap="round"><path d="M132 160l16 16M148 160l-16 16M253 157l18 18M271 157l-18 18M152 228l16 16M168 228l-16 16"/></g>
+          <!-- fx3: ROS -->
+          <g class="fx fx3"><g class="ros" style="transform-origin:150px 190px"><circle cx="150" cy="190" r="16" fill="#FF5A4E" opacity=".85" filter="url(#glow)"/><text x="150" y="194" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Archivo">ROS</text></g><g class="ros" style="transform-origin:250px 205px;animation-delay:.5s"><circle cx="250" cy="205" r="14" fill="#FF5A4E" opacity=".85" filter="url(#glow)"/><text x="250" y="209" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" font-family="Archivo">ROS</text></g><g class="ros" style="transform-origin:205px 240px;animation-delay:.9s"><circle cx="205" cy="240" r="11" fill="#FF5A4E" opacity=".85" filter="url(#glow)"/></g></g>
+          <!-- fx4: DNA cut -->
+          <g class="fx fx4" stroke="#FF6B81" stroke-width="4" stroke-linecap="round"><path d="M178 186l14 28M192 186l-14 28M228 186l14 28M242 186l-14 28"/></g>
+          <!-- ions -->
+          <g class="ion-g" font-family="Archivo" font-weight="800" font-size="11" text-anchor="middle">
+            <g><circle cx="70" cy="110" r="17" fill="url(#ionG)"/><text x="70" y="114" fill="#0F1349">Ag+</text></g>
+            <g style="animation-delay:.6s"><circle cx="330" cy="100" r="15" fill="url(#ionG)" style="animation-delay:.6s"/><text x="330" y="104" fill="#0F1349">Ag+</text></g>
+            <g><circle cx="60" cy="300" r="14" fill="url(#ionG)" style="animation-delay:1.1s"/><text x="60" y="304" fill="#0F1349">Ag+</text></g>
+            <g><circle cx="335" cy="300" r="18" fill="url(#ionG)" style="animation-delay:.3s"/><text x="335" y="304" fill="#0F1349">Ag+</text></g>
+            <g><circle cx="200" cy="80" r="13" fill="url(#ionG)" style="animation-delay:1.5s"/><text x="200" y="84" fill="#0F1349" font-size="10">Ag+</text></g>
+            <g><circle cx="205" cy="330" r="15" fill="url(#ionG)" style="animation-delay:.9s"/><text x="205" y="334" fill="#0F1349">Ag+</text></g>
+          </g>
+          <text id="mechLabel" x="200" y="380" text-anchor="middle" fill="#B9C0E8" font-family="DM Sans" font-size="14" font-weight="700">1 · Membrana celular</text>
+        </svg>
+      </div>
+      <div>
+        <span class="eyebrow rv">Ação dos íons de prata (Ag+)</span>
+        <h3 class="h2 rv d1" style="font-size:clamp(28px,3.6vw,44px);margin-top:12px">Ataque em <em>4 frentes</em></h3>
+        <p class="lead rv d2" style="margin-top:12px">Por isso BMAX Defense não é um "antimofo comum": a nanotecnologia de prata protege a superfície contra fungos <b>e</b> bactérias ao mesmo tempo.</p>
+        <div class="tabs" role="tablist" id="mechTabs">
+          <button class="tab" role="tab" aria-selected="true" data-step="1"><b>1</b><div><h4>Membrana celular</h4><p>O Ag+ interage com a parede e a membrana da célula, que perde integridade e fica permeável.</p></div></button>
+          <button class="tab" role="tab" aria-selected="false" data-step="2"><b>2</b><div><h4>Proteínas e enzimas</h4><p>O Ag+ se liga a proteínas e enzimas (grupos tiol) e bloqueia suas funções.</p></div></button>
+          <button class="tab" role="tab" aria-selected="false" data-step="3"><b>3</b><div><h4>Estresse oxidativo</h4><p>Contribui para a geração de espécies reativas de oxigênio (ROS), que danificam a célula.</p></div></button>
+          <button class="tab" role="tab" aria-selected="false" data-step="4"><b>4</b><div><h4>DNA e metabolismo</h4><p>Interfere na replicação do DNA e no metabolismo, impedindo a multiplicação.</p></div></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="sec proof dark" id="comprovacao">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">Comprovação</span>
+      <h2 class="h2 rv d1">Eficácia testada por <em>normas internacionais</em></h2>
+      <p class="lead rv d2">A eficácia foi avaliada em testes laboratoriais com o BMAX Defense já misturado na tinta, na superfície seca pintada.</p>
+    </div>
+    <div class="proof-grid">
+      <article class="lab rv">
+        <span class="tag">Proteção da superfície</span>
+        <h3>Protege a parede pintada contra</h3>
+        <div class="guard" id="guard" role="group" aria-label="Escolha o que você quer evitar">
+          <button aria-pressed="true" data-g="0">Fungos</button>
+          <button aria-pressed="false" data-g="1">Bactérias</button>
+          <button aria-pressed="false" data-g="2">Mofo</button>
+          <button aria-pressed="false" data-g="3">Bolor</button>
+          <button aria-pressed="false" data-g="4">Algas</button>
+        </div>
+        <p class="guard-txt" id="guardTxt" aria-live="polite">Protege o filme seco da tinta contra a proliferação de fungos.</p>
+        <h4>Sem alterar a sua tinta</h4>
+        <ul class="keep">
+          <li>Cor<small>qualquer tom</small></li>
+          <li>Textura<small>mesmo acabamento</small></li>
+          <li>Rendimento<small>mesma cobertura</small></li>
+          <li>Cheiro<small>sem odor</small></li>
+        </ul>
+      </article>
+      <article class="lab rv d1">
+        <span class="tag">Resistência a fungos</span>
+        <h3>Proteção ao longo das semanas</h3>
+        <div>
+          <div class="tl-legend" style="margin-bottom:8px"><span style="--c:var(--bad)">Tinta sem proteção</span><span style="--c:var(--brand-500)">Com BMAX Defense</span></div>
+          <div class="timeline" id="timeline"></div>
+          <div class="timeline-labels" style="margin-top:6px"><span>Sem. 1</span><span>Sem. 2</span><span>Sem. 3</span><span>Sem. 4</span><span>Sem. 5</span><span>Sem. 6</span></div>
+        </div>
+        <p class="fine">Ilustração da resistência da película de tinta ao crescimento de fungos ao longo das semanas. Diferente de um antimofo comum, BMAX Defense também protege contra bactérias e algas.</p>
+      </article>
+    </div>
+    <div class="badges">
+      <div class="badge rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></div><div><b>ISO 9001</b><span>Fábrica certificada e auditada</span></div></div>
+      <div class="badge rv d1"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><div><b>Anvisa</b><span>Fabricação em condições sanitárias legalizadas</span></div></div>
+      <div class="badge rv d2"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></div><div><b>INPI</b><span>Marca, fórmula e embalagem com pedido de registro</span></div></div>
+      <div class="badge rv d3"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div><div><b>Linha profissional</b><span>Alta performance para tintas à base d'água</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="sec" id="comparativo">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">Comparativo</span>
+      <h2 class="h2 rv d1">Não é um <em>antimofo comum</em></h2>
+    </div>
+    <div class="vs rv" role="table" aria-label="Comparativo entre tinta antimofo comum e BMAX Defense">
+      <div class="h hk" role="columnheader">Característica</div><div class="h cm" role="columnheader">Tinta antimofo comum</div><div class="h bm" role="columnheader">Com BMAX Defense</div>
+      <div class="k" role="rowheader">Proteção contra fungos</div><div class="c">Limitada</div><div class="b y">Alta performance</div>
+      <div class="k" role="rowheader">Ação antibacteriana</div><div class="c x">Não</div><div class="b y">Sim</div>
+      <div class="k" role="rowheader">Proteção contra algas</div><div class="c">Varia</div><div class="b y">Sim</div>
+      <div class="k" role="rowheader">Tecnologia</div><div class="c">Convencional</div><div class="b y">Nanotecnologia de prata (Ag+)</div>
+      <div class="k" role="rowheader">Compatibilidade</div><div class="c">Só aquela fórmula</div><div class="b y">Qualquer tinta à base d'água</div>
+      <div class="k" role="rowheader">Durabilidade</div><div class="c">Média</div><div class="b y">3 a 5 anos em ambientes internos</div>
+      <div class="k" role="rowheader">Escolha de cor e marca</div><div class="c x">Restrita</div><div class="b y">Livre</div>
+      <div class="k" role="rowheader">Tinta que já tem antimofo</div><div class="c">—</div><div class="b y">Compatível: as proteções se somam</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAIXA: rolo preto -->
+<section class="band band-preto" aria-label="Qualquer marca, qualquer cor">
+  <div class="wrap"><p class="band-t">Qualquer marca.<br>Qualquer cor.<small>Se a tinta é à base d'água, ela aceita BMAX Defense.</small></p></div>
+</section>
+
+<!-- MARCAS -->
+<section class="sec brands" id="marcas">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">Compatível com qualquer marca</span>
+      <h2 class="h2 rv d1">A tinta é sua. <em>A proteção é nossa.</em></h2>
+      <p class="lead rv d2">Escolha a marca, a linha e a cor que preferir. Se é à base d'água, é só adicionar 1% de BMAX Defense na lata.</p>
+    </div>
+    <div class="shelf rv"><figure tabindex="0" style="--h:230px"><img src="assets/img/paint/suvinil-toque-18.png" alt="Lata de tinta Suvinil Toque 18 L" loading="lazy"><span class="tag">+ BMAX Defense</span></figure><figure tabindex="0" style="--h:180px"><img src="assets/img/paint/decorcolors-rt.png" alt="Lata de tinta Decor Colors Rendimento Total" loading="lazy"><span class="tag">+ BMAX Defense</span></figure><figure tabindex="0" style="--h:240px"><img src="assets/img/paint/coral-rende-18.png" alt="Lata de tinta Coral Rende Muito 18 L" loading="lazy"><span class="tag">+ BMAX Defense</span></figure><figure class="hero-fr" style="--h:270px"><img src="assets/img/frasco.png" alt="Frasco do BMAX Defense" width="640" height="1007" loading="lazy"><span class="tag">+1% BMAX Defense</span></figure><figure tabindex="0" style="--h:180px"><img src="assets/img/paint/suvinil-limpo-36.png" alt="Galão de tinta Suvinil Sempre Limpo 3,6 L" loading="lazy"><span class="tag">+ BMAX Defense</span></figure><figure tabindex="0" style="--h:230px"><img src="assets/img/paint/eucatex-18.png" alt="Lata de tinta Eucatex 18 L" loading="lazy"><span class="tag">+ BMAX Defense</span></figure><figure tabindex="0" style="--h:170px"><img src="assets/img/paint/decorcolors-aqua.png" alt="Lata de Decor Colors Aqua Shield" loading="lazy"><span class="tag">+ BMAX Defense</span></figure><figure tabindex="0" style="--h:230px"><img src="assets/img/paint/coral-piso-18.png" alt="Lata de tinta Coral Pinta Piso 18 L" loading="lazy"><span class="tag">+ BMAX Defense</span></figure></div>
+  </div>
+  <p class="brand-note">Marcas e imagens pertencem aos respectivos fabricantes e aparecem apenas para ilustrar a compatibilidade. BMAX Defense não tem vínculo com esses fabricantes.</p>
+</section>
+
+<!-- AMBIENTES -->
+<section class="sec" id="ambientes" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">Onde usar</span>
+      <h2 class="h2 rv d1">Ideal para <em>qualquer ambiente interno</em></h2>
+    </div>
+    <div class="filters rv" role="group" aria-label="Filtrar ambientes">
+      <button aria-pressed="true" data-f="all">Todos</button>
+      <button aria-pressed="false" data-f="casa">Casa</button>
+      <button aria-pressed="false" data-f="saude">Clínicas</button>
+      <button aria-pressed="false" data-f="negocio">Negócios</button>
+    </div>
+    <div class="envs" id="envs"></div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="sec videos dark" id="videos">
+  <div class="wrap">
+    <div class="vids-head" style="margin-bottom:32px">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow rv">Veja na prática</span>
+        <h2 class="h2 rv d1">BMAX Defense <em>em ação</em></h2>
+      </div>
+      <div class="reel-nav rv"><button id="rPrev" aria-label="Vídeo anterior">←</button><button id="rNext" aria-label="Próximo vídeo">→</button></div>
+    </div>
+    <div class="reels" id="reels"></div>
+  </div>
+</section>
+
+
+<!-- HOW TO USE -->
+<section class="sec" id="modo-de-uso" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">Modo de preparo e uso</span>
+      <h2 class="h2 rv d1">Do frasco à <em>parede protegida</em></h2>
+      <p class="lead rv d2">Toque em cada etapa para ver o que acontece com a sua tinta.</p>
+    </div>
+
+    <div class="flow2 rv" id="flow2" data-i="0">
+      <div class="f-track" aria-hidden="true"><i id="fFill"></i></div>
+      <div class="f-nodes" role="tablist" aria-label="Etapas do processo">
+        <button class="f-node" role="tab" data-i="0" aria-selected="true">
+          <span class="f-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="21" y="8" width="22" height="9" rx="3"/><path d="M19 17h26v33a6 6 0 0 1-6 6H25a6 6 0 0 1-6-6z"/><path d="M19 30h26M19 42h26"/><circle cx="27" cy="36" r="1.6" fill="currentColor"/><circle cx="33" cy="35" r="1.6" fill="currentColor"/><circle cx="38" cy="37" r="1.6" fill="currentColor"/></svg></span>
+          <span class="f-n">01</span><b>Agite o frasco</b><small>Aditivo concentrado</small>
+        </button>
+        <button class="f-node" role="tab" data-i="1" aria-selected="false">
+          <span class="f-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 24h40l-4 30a4 4 0 0 1-4 3H20a4 4 0 0 1-4-3z"/><ellipse cx="32" cy="24" rx="20" ry="5"/><path d="M40 6l-8 26"/><path d="M24 38c4 3 12 3 16 0"/></svg></span>
+          <span class="f-n">02</span><b>Adicione 1%</b><small>Na lata, sob agitação</small>
+        </button>
+        <button class="f-node" role="tab" data-i="2" aria-selected="false">
+          <span class="f-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="36" height="14" rx="4"/><path d="M46 15h6v12H30v8"/><rect x="26" y="35" width="8" height="21" rx="3"/></svg></span>
+          <span class="f-n">03</span><b>Pinte normalmente</b><small>Pincel, rolo ou pistola</small>
+        </button>
+        <button class="f-node" role="tab" data-i="3" aria-selected="false">
+          <span class="f-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="34" r="20"/><path d="M32 22v12l8 5"/><path d="M26 6h12M32 6v8"/></svg></span>
+          <span class="f-n">04</span><b>Secagem</b><small>Forma o filme seco</small>
+        </button>
+        <button class="f-node" role="tab" data-i="4" aria-selected="false">
+          <span class="f-ic"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6l20 7v15c0 13-9 22-20 26-11-4-20-13-20-26V13z"/><path d="M23 31l6 6 12-13"/></svg></span>
+          <span class="f-n">05</span><b>Parede protegida</b><small>Ação antimicrobiana contínua</small>
+        </button>
+      </div>
+
+      <div class="f-stage">
+        <div class="f-visual" aria-hidden="true">
+          <svg viewBox="0 0 480 300" id="fSvg">
+            <defs>
+              <linearGradient id="fpaint" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6A70EA"/><stop offset="1" stop-color="#2E3192"/></linearGradient>
+              <linearGradient id="fcan" x1="0" x2="1"><stop offset="0" stop-color="#B9BED9"/><stop offset=".45" stop-color="#F2F3FA"/><stop offset="1" stop-color="#A3A8CC"/></linearGradient>
+              <linearGradient id="ffilm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D9E4FA"/><stop offset="1" stop-color="#B7C6EC"/></linearGradient>
+              <linearGradient id="fsub" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C9C1B4"/><stop offset="1" stop-color="#A99F90"/></linearGradient>
+              <radialGradient id="fion" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#5CCBFF"/><stop offset="1" stop-color="#2A8FD8"/></radialGradient>
+              <radialGradient id="fag" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#C9CED8"/><stop offset="1" stop-color="#7C8394"/></radialGradient>
+              <radialGradient id="fglow"><stop offset="0" stop-color="#5CCBFF" stop-opacity=".55"/><stop offset="1" stop-color="#5CCBFF" stop-opacity="0"/></radialGradient>
+              <pattern id="fdots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="1.6" fill="#8F8576"/><circle cx="10" cy="10" r="1.2" fill="#B5AB9C"/></pattern>
+              <filter id="fsh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0F1349" flood-opacity=".18"/></filter>
+              <g id="xsec">
+                <rect x="30" y="196" width="420" height="74" rx="4" fill="url(#fsub)"/>
+                <rect x="30" y="196" width="420" height="74" rx="4" fill="url(#fdots)"/>
+                <rect x="30" y="150" width="420" height="46" fill="url(#ffilm)"/>
+                <g fill="none" stroke="#8E9BD6" stroke-width="1.6" opacity=".7"><path d="M30 162q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/><path d="M30 176q20 8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/><path d="M30 188q20-6 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0"/></g>
+                <g fill="url(#fag)"><circle cx="62" cy="172" r="7"/><circle cx="118" cy="182" r="6"/><circle cx="170" cy="166" r="7.5"/><circle cx="228" cy="180" r="6"/><circle cx="286" cy="168" r="7"/><circle cx="340" cy="183" r="6.5"/><circle cx="396" cy="170" r="7"/><circle cx="434" cy="186" r="5"/></g>
+              </g>
+            </defs>
+
+            <!-- 0 · Agitar -->
+            <g class="sc sc0">
+              <circle cx="240" cy="140" r="112" fill="url(#fglow)"/>
+              <g class="motion" stroke="#3D43C4" stroke-width="5" stroke-linecap="round" fill="none"><path d="M128 100q-14 40 0 80"/><path d="M104 84q-22 56 0 112"/><path d="M352 100q14 40 0 80"/><path d="M376 84q22 56 0 112"/></g>
+              <g class="shake" filter="url(#fsh)"><image href="assets/img/frasco.png" x="170" y="22" width="140" height="220"/></g>
+              <g font-family="Archivo" font-weight="800" text-anchor="middle"><rect x="160" y="256" width="160" height="30" rx="15" fill="#2E3192"/><text x="240" y="276" font-size="13" fill="#fff" letter-spacing=".5">AGITE ANTES DE ABRIR</text></g>
+            </g>
+
+            <!-- 1 · Adicionar 1% -->
+            <g class="sc sc1">
+<defs>
+  <linearGradient id="mf" x1="0" x2="1"><stop offset="0" stop-color="#6E7588"/><stop offset=".12" stop-color="#B9BFCC"/><stop offset=".3" stop-color="#F7F9FC"/><stop offset=".48" stop-color="#D5DAE4"/><stop offset=".8" stop-color="#9AA1B2"/><stop offset="1" stop-color="#5D6375"/></linearGradient>
+  <linearGradient id="shf" x1="0" x2="1"><stop offset="0" stop-color="#0B0F2E" stop-opacity=".45"/><stop offset=".18" stop-color="#0B0F2E" stop-opacity=".08"/><stop offset=".3" stop-color="#fff" stop-opacity=".35"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#0B0F2E" stop-opacity=".1"/><stop offset="1" stop-color="#0B0F2E" stop-opacity=".5"/></linearGradient>
+  <radialGradient id="pf" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FBF6EC"/><stop offset=".7" stop-color="#EDE3D0"/><stop offset="1" stop-color="#CDBFA4"/></radialGradient>
+  <linearGradient id="lbf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1B2470"/><stop offset="1" stop-color="#0F1449"/></linearGradient>
+</defs>
+<clipPath id="cf"><path d="M100.0 165.9a100.0 26.0 0 0 0 200 0V264.1a100.0 26.0 0 0 1 -200 0z"/></clipPath>
+<ellipse cx="200" cy="283.6" rx="115.0" ry="19.5" fill="#050824" opacity=".35"/>
+<path d="M104.0 146.4Q200 36.0 296.0 146.4" fill="none" stroke="#AEB4C2" stroke-width="3.6" stroke-linecap="round"/>
+<rect x="176.0" y="70.0" width="48.0" height="12.0" rx="6.0" fill="#7D8496"/>
+<path d="M100.0 136v132a100.0 26.0 0 0 0 200 0v-132z" fill="url(#mf)"/>
+<g clip-path="url(#cf)"><rect x="100.0" y="132.1" width="200" height="165.8" fill="#fff"/>
+  <rect x="100.0" y="132.1" width="200" height="53.4" fill="url(#lbf)"/>
+  <text x="200.0" y="179.6" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="9.4" letter-spacing="2.4" fill="#fff">PREMIUM</text>
+  <image href="assets/img/paint/faixa-amarelo.png" x="116.0" y="187.0" width="136.0" height="35.4" preserveAspectRatio="none"/>
+  <text x="184.0" y="215.0" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="29.5" fill="#12152E">TINTA</text>
+  <text x="184.0" y="229.7" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="8.8" letter-spacing="0.9" fill="#2E3192">ACRÍLICA FOSCA</text>
+  <g transform="translate(268.0 206.2)"><circle r="14.7" fill="#2E3192"/><text y="3.8" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="9.4" fill="#fff">3,6 L</text></g>
+  <image href="assets/img/paint/faixa-azul.png" x="160.0" y="244.5" width="170.0" height="55.4" preserveAspectRatio="none"/>
+  <image href="assets/img/paint/faixa-verde.png" x="80.0" y="248.4" width="100.0" height="53.4" preserveAspectRatio="none"/><rect x="100.0" y="139.9" width="200" height="150.2" fill="url(#shf)"/></g>
+<path d="M100.0 264.1a100.0 26.0 0 0 0 200 0" fill="none" stroke="#7D8496" stroke-width="2.5"/>
+<path d="M100.0 268a100.0 26.0 0 0 0 200 0" fill="none" stroke="#5D6375" stroke-width="3"/>
+<rect x="97.0" y="141.2" width="7" height="14.0" rx="2" fill="#8C93A4"/><rect x="296.0" y="141.2" width="7" height="14.0" rx="2" fill="#8C93A4"/>
+<ellipse cx="200" cy="136" rx="100.0" ry="26.0" fill="url(#mf)" stroke="#6E7588" stroke-width="1.5"/>
+<ellipse cx="200" cy="137" rx="95.0" ry="22.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+<ellipse cx="200" cy="138" rx="91.0" ry="20.0" fill="url(#pf)"/>
+<g class="swirl"><path d="M150.0 138q25.0 -11.7 50.0 0t50.0 0" stroke="#C9B48F" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+              <image href="assets/img/frasco.png" x="352" y="28" width="84" height="132" filter="url(#fsh)"/>
+              <path d="M356 62C320 34 250 30 214 58" fill="none" stroke="#3D43C4" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+              <path d="M222 50l-10 9 13 3" fill="none" stroke="#3D43C4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="drops" fill="#fff" stroke="#3D43C4" stroke-width="2"><path class="dp" d="M200 62c5 8 8 12 8 16a8 8 0 0 1-16 0c0-4 3-8 8-16z"/><path class="dp d2" d="M200 62c5 8 8 12 8 16a8 8 0 0 1-16 0c0-4 3-8 8-16z"/><path class="dp d3" d="M200 62c5 8 8 12 8 16a8 8 0 0 1-16 0c0-4 3-8 8-16z"/></g>
+              <g font-family="Archivo" font-weight="900" text-anchor="middle" filter="url(#fsh)"><rect x="342" y="176" width="112" height="44" rx="22" fill="#fff"/><text x="398" y="205" font-size="22" fill="#2E3192">1% p/p</text></g>
+              <g font-family="DM Sans" font-weight="700" font-size="12" fill="#555B7A" text-anchor="middle"><text x="398" y="242">36 g → galão 3,6 L</text><text x="398" y="260">180 g → lata 18 L</text></g>
+            </g>
+
+            <!-- 2 · Pintar -->
+            <g class="sc sc2">
+              <rect x="30" y="20" width="420" height="250" rx="12" fill="#ECE8F6"/>
+              <g class="strokes">
+                <rect class="st s1" x="30" y="20" width="76" height="226" fill="#C7D5F2"/>
+                <rect class="st s2" x="104" y="20" width="76" height="226" fill="#C1D0F0"/>
+                <rect class="st s3" x="178" y="20" width="76" height="226" fill="#C7D5F2"/>
+                <rect class="st s4" x="252" y="20" width="76" height="226" fill="#C1D0F0"/>
+                <rect class="st s5" x="326" y="20" width="76" height="226" fill="#C7D5F2"/>
+              </g>
+              <g class="spark" fill="url(#fion)"><circle cx="66" cy="80" r="4"/><circle cx="140" cy="190" r="3.5"/><circle cx="214" cy="110" r="4"/><circle cx="288" cy="200" r="3.5"/><circle cx="362" cy="70" r="4"/><circle cx="96" cy="226" r="3"/><circle cx="300" cy="120" r="3"/></g>
+              <g class="roller"><rect x="-34" y="-62" width="68" height="124" rx="16" fill="#fff" stroke="#3D43C4" stroke-width="3.5"/><path d="M-34 -44h68M-34 44h68" stroke="#D5D9F2" stroke-width="2"/><path d="M34 0h22v48H8v34" fill="none" stroke="#3D43C4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="1" y="82" width="15" height="52" rx="6" fill="#2E3192"/></g>
+              <rect x="64" y="30" width="352" height="28" rx="14" fill="#fff" filter="url(#fsh)"/>
+              <text x="240" y="49" text-anchor="middle" font-family="DM Sans" font-weight="700" font-size="12" fill="#2E3192">Pincel · Rolo · Pistola — mesma cor, textura e rendimento</text>
+            </g>
+
+            <!-- 3 · Secagem -->
+            <g class="sc sc3">
+              <use href="#xsec"/>
+              <g class="vap" fill="#5CCBFF"><circle cx="80" cy="146" r="6"/><circle cx="150" cy="146" r="5"/><circle cx="215" cy="146" r="7"/><circle cx="282" cy="146" r="5"/><circle cx="350" cy="146" r="6"/><circle cx="410" cy="146" r="5"/></g>
+              <g transform="translate(70 66)"><circle r="30" fill="#fff" stroke="#3D43C4" stroke-width="3.5" filter="url(#fsh)"/><path d="M0-18v18" stroke="#2E3192" stroke-width="3.5" stroke-linecap="round"/><path class="hand" d="M0 0l13 7" stroke="#6B3FB8" stroke-width="3.5" stroke-linecap="round"/></g>
+              <text x="250" y="60" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="17" fill="#2E3192">A água evapora ↑</text>
+              <text x="250" y="82" text-anchor="middle" font-family="DM Sans" font-weight="600" font-size="12.5" fill="#555B7A">e a tinta forma um filme seco contínuo</text>
+              <g font-family="DM Sans" font-weight="700" font-size="11.5">
+                <rect x="318" y="102" width="132" height="24" rx="12" fill="#fff" stroke="#DDE2F0"/><text x="384" y="118" text-anchor="middle" fill="#12152E">Nanotecnologia de prata</text><path d="M342 126L292 162" stroke="#2E3192" stroke-width="1.5"/>
+                <text x="42" y="230" fill="#fff">Reboco / parede</text>
+                <text x="438" y="230" fill="#fff" text-anchor="end">Filme seco</text>
+              </g>
+            </g>
+
+            <!-- 4 · Protegida -->
+            <g class="sc sc4">
+              <use href="#xsec"/>
+              <rect x="30" y="146" width="420" height="6" fill="#5CCBFF" class="glowline"/>
+              <g class="ions4" fill="url(#fion)">
+                <circle cx="62" cy="150" r="6"/><circle cx="170" cy="150" r="6"/><circle cx="286" cy="150" r="6"/><circle cx="396" cy="150" r="6"/>
+                <circle class="b" cx="118" cy="150" r="5"/><circle class="b" cx="228" cy="150" r="5"/><circle class="b" cx="340" cy="150" r="5"/><circle class="b" cx="434" cy="150" r="5"/>
+              </g>
+              <g class="mic">
+                <g><rect x="84" y="78" width="40" height="17" rx="8.5" fill="#7B5BD6"/><path d="M88 95q-4 10 2 16M100 95q-4 10 2 16M112 95q-4 10 2 16" stroke="#7B5BD6" stroke-width="2" fill="none"/></g>
+                <g><circle cx="214" cy="96" r="10" fill="#B65AC9"/><g stroke="#B65AC9" stroke-width="2.5" stroke-linecap="round"><path d="M214 80v-6M214 112v6M198 96h-6M230 96h6M203 85l-4-4M225 107l4 4M225 85l4-4M203 107l-4 4"/></g></g>
+                <g><rect x="300" y="74" width="40" height="17" rx="8.5" fill="#3FA37A" transform="rotate(18 320 82)"/></g>
+                <g><circle cx="406" cy="100" r="9" fill="#5A8FD8"/><g stroke="#5A8FD8" stroke-width="2.5" stroke-linecap="round"><path d="M406 86v-5M406 114v5M392 100h-5M420 100h5"/></g></g>
+              </g>
+              <g class="xs" stroke="#D6455A" stroke-width="4.5" stroke-linecap="round"><path d="M94 74l20 20M114 74l-20 20"/><path d="M204 86l20 20M224 86l-20 20"/><path d="M310 72l20 20M330 72l-20 20"/><path d="M396 90l20 20M416 90l-20 20"/></g>
+              <g filter="url(#fsh)"><rect x="140" y="18" width="200" height="34" rx="17" fill="#2E3192"/></g>
+              <text x="240" y="40" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13.5" fill="#fff" letter-spacing=".5">BARREIRA ATIVA COM Ag+</text>
+              <text x="240" y="236" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#fff">Fungos · bactérias · mofo · bolor · algas</text>
+            </g>
+          </svg>
+        </div>
+        <div class="f-copy" aria-live="polite">
+          <span class="f-tag" id="fTag">Etapa 1 de 5</span>
+          <h3 id="fTitle">Agite bem o frasco</h3>
+          <p id="fText">O BMAX Defense é um aditivo concentrado. Agite o frasco antes de abrir para garantir a dispersão dos ativos.</p>
+          <ul class="f-chips" id="fChips"></ul>
+          <div class="f-ctrl">
+            <button class="f-btn" id="fPrev" aria-label="Etapa anterior">←</button>
+            <button class="f-btn" id="fNext" aria-label="Próxima etapa">→</button>
+            <button class="f-play" id="fPlay" aria-pressed="false">▶ Ver animação</button>
+          </div>
+          <div class="f-bar" aria-hidden="true"><i id="fBar"></i></div>
+        </div>
+      </div>
+    </div>
+    <p class="care rv"><b>Importante:</b> produto para incorporar em tintas à base d'água. Não é desinfetante de uso direto e não deve ser aplicado puro na parede. Use todo o conteúdo após aberto e mantenha fora do alcance de crianças e animais.</p>
+  </div>
+</section>
+
+<!-- APRESENTAÇÕES -->
+<section class="sec paper-wall" id="comprar">
+  <img class="deco deco-roller" src="assets/img/paint/rolo-3d.png" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">Apresentações</span>
+      <h2 class="h2 rv d1">Um frasco na medida <em>de cada embalagem</em></h2>
+      <p class="lead rv d2">Cada frasco já vem dosado para a sua embalagem de tinta. É só despejar, misturar e pintar.</p>
+    </div>
+    <div class="packs">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="paintStripe" x1="0" x2="1"><stop offset="0" stop-color="#3D43C4"/><stop offset=".5" stop-color="#6B3FB8"/><stop offset="1" stop-color="#5CCBFF"/></linearGradient></defs></svg>
+      <article class="pk rv">
+        <div class="pk-vis">
+          <span class="pk-badge">Para 1 galão</span>
+          <svg viewBox="0 -26 600 366" role="img" aria-label="Frasco de 36 g do BMAX Defense sendo adicionado ao galão de 3,6 L de tinta"><defs>
+  <linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#6E7588"/><stop offset=".12" stop-color="#B9BFCC"/><stop offset=".3" stop-color="#F7F9FC"/><stop offset=".48" stop-color="#D5DAE4"/><stop offset=".8" stop-color="#9AA1B2"/><stop offset="1" stop-color="#5D6375"/></linearGradient>
+  <linearGradient id="shg" x1="0" x2="1"><stop offset="0" stop-color="#0B0F2E" stop-opacity=".45"/><stop offset=".18" stop-color="#0B0F2E" stop-opacity=".08"/><stop offset=".3" stop-color="#fff" stop-opacity=".35"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#0B0F2E" stop-opacity=".1"/><stop offset="1" stop-color="#0B0F2E" stop-opacity=".5"/></linearGradient>
+  <radialGradient id="pg" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FBF6EC"/><stop offset=".7" stop-color="#EDE3D0"/><stop offset="1" stop-color="#CDBFA4"/></radialGradient>
+  <linearGradient id="lbg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1B2470"/><stop offset="1" stop-color="#0F1449"/></linearGradient>
+</defs>
+<clipPath id="cg"><path d="M215.0 215.415a85.0 22.1 0 0 0 170 0V314.685a85.0 22.1 0 0 1 -170 0z"/></clipPath>
+<ellipse cx="300" cy="331.3" rx="97.7" ry="16.6" fill="#050824" opacity=".35"/>
+<path d="M219.0 198.8Q300 105.0 381.0 198.8" fill="none" stroke="#AEB4C2" stroke-width="3.1" stroke-linecap="round"/>
+<rect x="279.6" y="133.9" width="40.8" height="10.2" rx="5.1" fill="#7D8496"/>
+<path d="M215.0 190v128a85.0 22.1 0 0 0 170 0v-128z" fill="url(#mg)"/>
+<g clip-path="url(#cg)"><rect x="215.0" y="186.7" width="170" height="156.7" fill="#fff"/>
+  <rect x="215.0" y="186.7" width="170" height="48.6" fill="url(#lbg)"/>
+  <text x="300.0" y="229.3" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="9.5" letter-spacing="2.4" fill="#fff">PREMIUM</text>
+  <image href="assets/img/paint/faixa-amarelo.png" x="228.6" y="236.8" width="115.6" height="35.7" preserveAspectRatio="none"/>
+  <text x="286.4" y="265.1" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="29.8" fill="#12152E">TINTA</text>
+  <text x="286.4" y="279.9" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="8.9" letter-spacing="0.9" fill="#2E3192">ACRÍLICA FOSCA</text>
+  <g transform="translate(357.8 256.1)"><circle r="14.9" fill="#2E3192"/><text y="3.9" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="9.5" fill="#fff">3,6 L</text></g>
+  <image href="assets/img/paint/faixa-azul.png" x="266.0" y="294.8" width="144.5" height="50.6" preserveAspectRatio="none"/>
+  <image href="assets/img/paint/faixa-verde.png" x="198.0" y="298.8" width="85.0" height="48.6" preserveAspectRatio="none"/><rect x="215.0" y="193.315" width="170" height="143.5" fill="url(#shg)"/></g>
+<path d="M215.0 314.7a85.0 22.1 0 0 0 170 0" fill="none" stroke="#7D8496" stroke-width="2.5"/>
+<path d="M215.0 318a85.0 22.1 0 0 0 170 0" fill="none" stroke="#5D6375" stroke-width="3"/>
+<rect x="212.0" y="194.4" width="7" height="11.9" rx="2" fill="#8C93A4"/><rect x="381.0" y="194.4" width="7" height="11.9" rx="2" fill="#8C93A4"/>
+<ellipse cx="300" cy="190" rx="85.0" ry="22.1" fill="url(#mg)" stroke="#6E7588" stroke-width="1.5"/>
+<ellipse cx="300" cy="191" rx="80.0" ry="18.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>
+<ellipse cx="300" cy="192" rx="76.0" ry="16.1" fill="url(#pg)"/>
+<ellipse class="ripple" cx="296" cy="191" rx="22.1" ry="6.6" fill="none" stroke="#C9B48F" stroke-width="2"/><path class="stream" d="M294 116C296 141.6 294 163.8 295 193" fill="none" stroke="#EEF2FA" stroke-width="5" stroke-linecap="round"/><circle class="pdrop" cx="295" cy="118" r="4.0" fill="#fff" style="--fall:74px;animation-delay:0.0s"/><circle class="pdrop" cx="295" cy="118" r="3.5" fill="#fff" style="--fall:74px;animation-delay:0.4s"/><circle class="pdrop" cx="295" cy="118" r="3.0" fill="#fff" style="--fall:74px;animation-delay:0.8s"/><circle class="pdrop" cx="295" cy="118" r="2.5" fill="#fff" style="--fall:74px;animation-delay:1.2s"/>
+<g transform="translate(294 112)"><g class="pk-tilt"><image href="assets/img/frasco.png" width="104" height="164" transform="rotate(125) translate(-52 -4)" preserveAspectRatio="xMidYMid meet"/></g></g></svg>
+        </div>
+        <div class="pk-body">
+          <span class="eyebrow">Galão</span>
+          <h3>Frasco 36 g</h3>
+          <p class="for">Dose certa para <b>1 galão de 3,6 L</b> de tinta à base d'água.</p>
+          <ul>
+            <li>1% sobre o peso da tinta, já medido</li>
+            <li>Qualquer marca, linha e cor</li>
+            <li>Ideal para pequenos ambientes e retoques</li>
+          </ul>
+          <div class="pk-foot">
+            <span class="ship"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Frete grátis</span>
+            <a class="btn btn-primary" data-buy="36" href="#">Comprar online</a>
+          </div>
+        </div>
+      </article>
+      <article class="pk rv d1">
+        <div class="pk-vis">
+          <span class="pk-badge">Para 1 lata</span>
+          <svg viewBox="0 -26 600 366" role="img" aria-label="Frasco de 180 g do BMAX Defense sendo adicionado à lata de 18 L de tinta"><defs>
+  <linearGradient id="ml" x1="0" x2="1"><stop offset="0" stop-color="#6E7588"/><stop offset=".12" stop-color="#B9BFCC"/><stop offset=".3" stop-color="#F7F9FC"/><stop offset=".48" stop-color="#D5DAE4"/><stop offset=".8" stop-color="#9AA1B2"/><stop offset="1" stop-color="#5D6375"/></linearGradient>
+  <linearGradient id="shl" x1="0" x2="1"><stop offset="0" stop-color="#0B0F2E" stop-opacity=".45"/><stop offset=".18" stop-color="#0B0F2E" stop-opacity=".08"/><stop offset=".3" stop-color="#fff" stop-opacity=".35"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#0B0F2E" stop-opacity=".1"/><stop offset="1" stop-color="#0B0F2E" stop-opacity=".5"/></linearGradient>
+  <radialGradient id="pl" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#FBF6EC"/><stop offset=".7" stop-color="#EDE3D0"/><stop offset="1" stop-color="#CDBFA4"/></radialGradient>
+  <linearGradient id="lbl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1B2470"/><stop offset="1" stop-color="#0F1449"/></linearGradient>
+</defs>
+<linearGradient id="tfl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9AA1B2"/><stop offset="1" stop-color="#E9ECF2"/></linearGradient>
+<clipPath id="cl"><rect x="218.0" y="205.8" width="164" height="120.4"/></clipPath>
+<ellipse cx="300" cy="342" rx="105.4" ry="12" fill="#050824" opacity=".35"/>
+<rect x="215.0" y="196" width="170" height="140" rx="5" fill="url(#ml)"/>
+<g clip-path="url(#cl)"><rect x="218.0" y="205.8" width="164" height="120.4" fill="#fff"/>
+  <rect x="218.0" y="205.8" width="164" height="24.1" fill="url(#lbl)"/>
+  <text x="300.0" y="222.7" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="10.5" letter-spacing="2.6" fill="#fff">PREMIUM</text>
+  <image href="assets/img/paint/faixa-amarelo.png" x="231.1" y="234.8" width="111.5" height="39.4" preserveAspectRatio="none"/>
+  <text x="286.9" y="266.0" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="32.8" fill="#12152E">TINTA</text>
+  <text x="286.9" y="282.4" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="9.8" letter-spacing="1.0" fill="#2E3192">ACRÍLICA FOSCA</text>
+  <g transform="translate(355.8 256.2)"><circle r="16.4" fill="#2E3192"/><text y="4.3" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="10.5" fill="#fff">18 L</text></g>
+  <image href="assets/img/paint/faixa-azul.png" x="267.2" y="302.1" width="139.4" height="26.5" preserveAspectRatio="none"/>
+  <image href="assets/img/paint/faixa-verde.png" x="201.6" y="306.9" width="82.0" height="24.1" preserveAspectRatio="none"/><rect x="215.0" y="196" width="170" height="140" fill="url(#shl)" opacity=".55"/></g>
+<rect x="215.0" y="329" width="170" height="7" rx="3" fill="#7D8496"/>
+<path d="M215.0 196L230.3 150H369.7L385.0 196z" fill="url(#tfl)" stroke="#7D8496" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M215.0 196H385.0" stroke="#F7F9FC" stroke-width="2"/>
+<ellipse cx="300" cy="173.0" rx="40.0" ry="16.8" fill="#C9CEDA" stroke="#7D8496" stroke-width="1.5"/>
+<ellipse cx="300" cy="174.0" rx="34.0" ry="13.8" fill="url(#pl)"/>
+<ellipse class="ripple" cx="297" cy="174.0" rx="15.3" ry="5.5" fill="none" stroke="#C9B48F" stroke-width="2"/>
+<path d="M240.3 155.0Q266.0 186.8 276.2 189.1" fill="none" stroke="#AEB4C2" stroke-width="3" stroke-linecap="round"/>
+<rect x="257.5" y="185.0" width="23.8" height="7" rx="3.5" fill="#7D8496" transform="rotate(8 269.4 186.8)"/><path class="stream" d="M294 100C296 124.8 294 146.4 295 175" fill="none" stroke="#EEF2FA" stroke-width="5" stroke-linecap="round"/><circle class="pdrop" cx="295" cy="102" r="4.0" fill="#fff" style="--fall:72px;animation-delay:0.0s"/><circle class="pdrop" cx="295" cy="102" r="3.5" fill="#fff" style="--fall:72px;animation-delay:0.4s"/><circle class="pdrop" cx="295" cy="102" r="3.0" fill="#fff" style="--fall:72px;animation-delay:0.8s"/><circle class="pdrop" cx="295" cy="102" r="2.5" fill="#fff" style="--fall:72px;animation-delay:1.2s"/>
+<g transform="translate(294 96)"><g class="pk-tilt"><image href="assets/img/frasco.png" width="110" height="173" transform="rotate(125) translate(-55 -4)" preserveAspectRatio="xMidYMid meet"/></g></g></svg>
+        </div>
+        <div class="pk-body">
+          <span class="eyebrow">Lata</span>
+          <h3>Frasco 180 g</h3>
+          <p class="for">Dose certa para <b>1 lata de 18 L</b> de tinta à base d'água.</p>
+          <ul>
+            <li>1% sobre o peso da tinta, já medido</li>
+            <li>Qualquer marca, linha e cor</li>
+            <li>Ideal para obras e ambientes maiores</li>
+          </ul>
+          <div class="pk-foot">
+            <span class="ship"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Frete grátis</span>
+            <a class="btn btn-primary" data-buy="180" href="#">Comprar online</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="pk-b2b rv">
+      <div><b>É lojista, pintor ou construtora?</b><span>Condições especiais para revenda e grandes volumes.</span></div>
+      <a class="btn btn-brand" href="#cadastro">Solicitar condições</a>
+    </div>
+    <p class="pk-note rv">A quantidade de frascos depende só do volume de tinta. O rendimento em m² varia conforme o fabricante e a linha da tinta.</p>
+  </div>
+</section>
+
+<!-- RESELLER -->
+<section class="sec resell dark" id="revenda">
+  <div class="wrap">
+    <div class="sec-head">
+      
+      <span class="eyebrow rv">Para lojas de tintas e pintores</span>
+      <h2 class="h2 rv d1">Venda BMAX Defense <em>na sua loja</em></h2>
+      <p class="lead rv d2">Um produto de linha profissional e alta performance, fácil de explicar, que aumenta o ticket médio de cada lata vendida.</p>
+    </div>
+    <div class="rs-grid">
+      <div class="rs rv"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><b>Excelente rentabilidade</b><p>Aumenta a margem de lucro por lata vendida.</p></div>
+      <div class="rs rv d1"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h7M8.5 9h5"/></svg></div><b>Fácil de explicar</b><p>Diferenciais claros para o vendedor apresentar no balcão.</p></div>
+      <div class="rs rv d2"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 4v5h-5"/></svg></div><b>Alto giro e recompra</b><p>Apelo forte de proteção e higiene, com indicação boca a boca.</p></div>
+      <div class="rs rv d3"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg></div><b>Diferencia sua loja</b><p>O cliente passa a ver benefício, não apenas preço.</p></div>
+    </div>
+    <div class="price-compare rv">
+      <div>
+        <h3 style="font-size:20px;font-weight:800;text-transform:uppercase;margin-bottom:6px">Ticket médio por venda</h3>
+        <p style="color:var(--muted);font-size:14.5px;margin-bottom:20px">Ofereça o BMAX Defense junto com a tinta que o cliente já escolheu, de qualquer marca.</p>
+        <div class="bars" id="bars">
+          <div class="bar"><span>Venda só da tinta</span><div class="tr"><i data-w="100"></i></div><strong>100%</strong></div>
+          <div class="bar bm"><span>Tinta + BMAX Defense</span><div class="tr"><i data-w="115"></i></div><strong>+10 a 15%</strong></div>
+        </div>
+        <p style="color:var(--muted);font-size:12.5px;margin-top:14px">Referência média. O percentual varia conforme a marca, a linha e o preço da tinta.</p>
+      </div>
+      <div class="pc-cta">
+        <div class="res-big">+10–15%<small>no ticket médio de cada galão ou lata vendida</small></div>
+        <a class="btn btn-brand" href="#cadastro">Quero revender</a>
+      </div>
+    </div>
+    <div class="lead-form" id="cadastro">
+      <div class="lf-intro rv">
+        <span class="eyebrow">Cadastro de revenda</span>
+        <h3>Receba a tabela e as condições comerciais</h3>
+        <p>Preencha seus dados e continue o atendimento pelo WhatsApp. Os preços e as condições são enviados após a análise do cadastro.</p>
+        <ul>
+          <li>Atendimento direto com a fábrica</li>
+          <li>Condições por volume</li>
+          <li>Material de apoio para o balcão</li>
+        </ul>
+      </div>
+      <form class="lf rv d1" id="leadForm" novalidate>
+        <fieldset class="full">
+          <legend>Você é</legend>
+          <div class="seg">
+            <label><input type="radio" name="tipo" value="PJ" checked><span>Empresa (CNPJ)</span></label>
+            <label><input type="radio" name="tipo" value="PF"><span>Pessoa física (CPF)</span></label>
+          </div>
+        </fieldset>
+        <label class="full">Nome completo<input name="nome" autocomplete="name" required></label>
+        <label class="full" id="empWrap">Razão social / nome da loja<input name="empresa" autocomplete="organization"></label>
+        <label><span id="docLbl">CNPJ</span><input name="doc" inputmode="numeric" required placeholder="00.000.000/0000-00"></label>
+        <label>Perfil<select name="perfil"><option>Loja de tintas</option><option>Pintor / aplicador</option><option>Construtora</option><option>Distribuidor</option><option>Outro</option></select></label>
+        <label>Cidade<input name="cidade" autocomplete="address-level2" required></label>
+        <label>UF<input name="uf" maxlength="2" autocomplete="address-level1" required placeholder="SP"></label>
+        <label>WhatsApp<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(11) 90000-0000"></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label class="full">Volume mensal estimado<select name="vol"><option>Até 20 frascos</option><option>20 a 100 frascos</option><option>Mais de 100 frascos</option><option>Ainda não sei</option></select></label>
+        <button class="btn btn-brand full" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Enviar e continuar no WhatsApp</button>
+        <p class="msg full" id="lfMsg" role="status"></p>
+        <p class="fine full">Seus dados são usados apenas para o atendimento comercial da BMAX.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec paper-wall" id="faq" style="overflow:hidden">
+    <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow rv">Dúvidas frequentes</span>
+      <h2 class="h2 rv d1">Perguntas <em>e respostas</em></h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>Funciona com qualquer marca de tinta?</summary><p>Sim, com qualquer tinta à base d'água: acrílica, látex (PVA), vinil-acrílica, esmaltes e texturas aquosas, de qualquer marca e linha (premium, standard ou econômica). Não é indicado para tintas à base de solvente.</p></details>
+      <details class="rv"><summary>Contra o que o BMAX Defense protege?</summary><p>A parede pintada fica protegida contra a proliferação de fungos, bactérias, mofo, bolor e algas. A eficácia foi testada em laboratório conforme normas internacionais, com o produto já misturado na tinta.</p></details>
+      <details class="rv"><summary>Muda a cor, o cheiro ou o acabamento?</summary><p>Não. BMAX Defense não altera cor, brilho, textura, rendimento nem o tempo de secagem. E não tem cheiro.</p></details>
+      <details class="rv"><summary>Posso aplicar em uma parede que já tem mofo?</summary><p>Não diretamente. BMAX Defense é <b>preventivo</b>: ele protege a nova camada de tinta, mas não remove o mofo que já existe. Antes de pintar, limpe e trate bem a área afetada e corrija a origem da umidade (infiltração, vazamento, falta de ventilação). É como cuidar de um machucado: primeiro se limpa, depois se protege. Pintar por cima do mofo, sem limpar, compromete o resultado.</p></details>
+      <details class="rv"><summary>Posso usar em tinta que já tem antimofo?</summary><p>Sim. BMAX Defense não anula o antimofo que já vem na tinta: as duas proteções se somam.</p></details>
+      <details class="rv"><summary>Quanto tempo dura a proteção?</summary><p>Em ambientes internos, de 3 a 5 anos. A prata não evapora e tem estabilidade química, então segue ativa na resina enquanto a película de tinta estiver íntegra.</p></details>
+      <details class="rv"><summary>Quanto devo usar?</summary><p>1% sobre o peso total da tinta. O frasco de 36 g é para um galão de 3,6 L e o frasco de 180 g é para uma lata de 18 L. Para outras quantidades, combine os frascos de acordo com o volume de tinta.</p></details>
+      <details class="rv"><summary>Qual a validade e como armazenar?</summary><p>O frasco fechado de BMAX Defense tem validade de <b>24 meses</b> a partir da fabricação. Essa validade é do aditivo concentrado, não da tinta depois de misturada. Guarde entre 10 °C e 30 °C, no frasco original e ao abrigo da luz. Depois de aberto, use todo o conteúdo. A tinta já preparada segue as orientações do fabricante da tinta.</p></details>
+      <details class="rv"><summary>É seguro para crianças, idosos e pets?</summary><p>Depois de seca, a parede pintada pode ser usada normalmente. Durante o manuseio do produto concentrado, use luvas, evite contato com pele e olhos e mantenha o frasco fora do alcance de crianças e animais.</p></details>
+      <details class="rv"><summary>Como comprar?</summary><p>Para uso próprio, compre online com frete grátis na seção <a href="#comprar">Apresentações</a>. Lojas, pintores e construtoras podem preencher o <a href="#cadastro">cadastro de revenda</a> para receber as condições comerciais.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="sec final dark" id="contato">
+  <div class="wrap final-grid">
+    <div>
+      <span class="eyebrow rv">Proteja o seu lar</span>
+      <h2 class="rv d1" style="margin:16px 0 18px">Mais do que pintar.<br><span class="paint-hl" style="line-height:1.12">É proteger o seu lar.</span></h2>
+      <p class="lead rv d2">Paredes protegidas contra fungos, bactérias, mofo, bolor e algas, com a tinta que você já escolheu. Compre online ou fale com a gente.</p>
+      <div class="contact-row rv d3">
+        <a class="btn btn-primary" href="#comprar">Comprar online</a>
+        <a class="btn btn-ghost" data-wa="Olá! Quero saber mais sobre o BMAX Defense." href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>(11) 99983-9392</a>
+        </div>
+    </div>
+    <div class="stack rv d2">
+      <img class="fam" src="assets/img/familia-hd.jpg" alt="Mãe e filha brincando com o cachorro na sala" loading="lazy" decoding="async" width="1126" height="690">
+      <img class="rl" src="assets/img/paint/rolo-3d.png" alt="" loading="lazy"><img class="can" src="assets/img/paint/coral-rende-18.png" alt="" loading="lazy"><img class="can2" src="assets/img/paint/decorcolors-st.png" alt="" loading="lazy"><img class="fr" src="assets/img/frasco.png" alt="" loading="lazy" width="640" height="1007">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <a class="logo" href="#topo" aria-label="BMAX Defense"><svg class="mk" aria-hidden="true"><use href="#bm-mark"/></svg><span class="wm"><svg viewBox="0 0 920 225" aria-hidden="true"><use href="#bm-word"/></svg><span>DEFENSE</span></span></a>
+        <p>Aditivo antimicrobiano de alta performance, com nanotecnologia de prata (Ag+), para tintas à base d'água. Linha profissional.</p>
+      </div>
+      <div>
+        <h5>Contato</h5>
+        <ul>
+          <li><a data-wa="Olá! Quero saber mais sobre o BMAX Defense." href="#">WhatsApp (11) 99983-9392</a></li>
+          <li><a href="tel:+551140287144">Telefone (11) 4028-7144</a></li>
+          <li><a href="mailto:bmaxdefense@gmail.com">bmaxdefense@gmail.com</a></li>
+          <li><a href="https://instagram.com/bmaxdefense" target="_blank" rel="noopener">Instagram @bmaxdefense</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Produto</h5>
+        <ul>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#comprovacao">Comprovação</a></li>
+          <li><a href="#comprar">Comprar online</a></li>
+          <li><a href="#cadastro">Seja revendedor</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>BMAX Produtos Químicos Ltda · CNPJ 59.499.712/0001-40</p>
+      <p>Produto destinado exclusivamente à incorporação em tintas aquosas. Não é desinfetante de uso direto. Consulte a FISPQ antes do uso. Eficácia avaliada em testes laboratoriais conforme normas internacionais. Dados estatísticos: Organização Mundial da Saúde.</p>
+      <p>BMAX Defense é uma tecnologia com pedido de registro no INPI. A cópia ou reprodução comercial é crime contra a propriedade industrial (Lei nº 9.279/96).</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Olá! Vim pelo site e quero saber mais sobre o BMAX Defense." href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+<div class="wa-bubble" id="waBubble">Dúvidas? Fale com a gente 👋</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
+</svg>
+
+<script>
+(() => {
+'use strict';
+const WA = '5511999839392';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+/* WhatsApp links */
+function waLink(msg){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg); }
+function bindWA(){ $$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa || 'Olá! Quero saber mais sobre o BMAX Defense.'); a.target = '_blank'; a.rel = 'noopener'; }); }
+bindWA();
+
+/* Nav + progress */
+const nav = $('#nav'), prog = $('#progress');
+function onScroll(){
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  nav.classList.toggle('scrolled', y > 40);
+  prog.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const burger = $('#burger'), menu = $('#menu');
+burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+$$('#menu a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+/* Reveal + counters */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in'); io.unobserve(e.target);
+}), {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+$$('.rv').forEach(el => io.observe(el));
+function countUp(el){
+  const end = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+  const t0 = performance.now(), d = reduce ? 0 : 1600;
+  const step = t => { const p = d ? Math.min((t - t0) / d, 1) : 1; const v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+    el.textContent = pre + v.toLocaleString('pt-BR') + suf; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const cio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ countUp(e.target); cio.unobserve(e.target);} }), {threshold:.6});
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* ---------- Shared drawing helpers ---------- */
+function rand(a,b){ return a + Math.random()*(b-a); }
+function drawBacterium(ctx, x, y, s, rot, col, alpha=1){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.globalAlpha = alpha;
+  const w = s*2.4, h = s;
+  ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, s*.08); ctx.globalAlpha = alpha*.55;
+  for (let i=0;i<5;i++){ const px = -w/2 + i*w/4; ctx.beginPath(); ctx.moveTo(px, h/2); ctx.quadraticCurveTo(px + s*.3, h/2 + s*.6, px - s*.1, h/2 + s*1.1); ctx.stroke(); }
+  ctx.globalAlpha = alpha;
+  const g = ctx.createLinearGradient(-w/2, -h/2, w/2, h/2); g.addColorStop(0, col); g.addColorStop(1, shade(col, -40));
+  ctx.fillStyle = g; roundRect(ctx, -w/2, -h/2, w, h, h/2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; roundRect(ctx, -w/2 + h*.25, -h/2 + h*.18, w*.5, h*.22, h*.11); ctx.fill();
+  ctx.restore();
+}
+function drawSpore(ctx, x, y, s, rot, col, alpha=1){
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.globalAlpha = alpha;
+  ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, s*.14); ctx.lineCap = 'round';
+  for (let i=0;i<12;i++){ const a = i/12*Math.PI*2; ctx.beginPath(); ctx.moveTo(Math.cos(a)*s*.8, Math.sin(a)*s*.8); ctx.lineTo(Math.cos(a)*s*1.35, Math.sin(a)*s*1.35); ctx.stroke(); ctx.beginPath(); ctx.arc(Math.cos(a)*s*1.4, Math.sin(a)*s*1.4, s*.13, 0, 7); ctx.fillStyle = col; ctx.fill(); }
+  const g = ctx.createRadialGradient(-s*.3,-s*.3,s*.1,0,0,s); g.addColorStop(0, shade(col, 60)); g.addColorStop(1, col);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0,0,s*.85,0,7); ctx.fill();
+  ctx.restore();
+}
+function drawMoldBlob(ctx, x, y, r, a){
+  for (let i=0;i<14;i++){
+    const ox = x + rand(-r,r)*.8, oy = y + rand(-r,r)*.8, rr = rand(r*.15, r*.55);
+    const g = ctx.createRadialGradient(ox,oy,0,ox,oy,rr);
+    g.addColorStop(0, 'rgba(32,38,30,' + (a*rand(.35,.7)) + ')'); g.addColorStop(.6, 'rgba(58,66,48,' + (a*.25) + ')'); g.addColorStop(1, 'rgba(60,70,50,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ox,oy,rr,0,7); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(25,28,22,' + a*.8 + ')';
+  for (let i=0;i<40;i++){ ctx.beginPath(); ctx.arc(x + rand(-r,r), y + rand(-r,r), rand(.6,2.4), 0, 7); ctx.fill(); }
+}
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function shade(hex, amt){ const n = parseInt(hex.slice(1),16); let r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt; r=Math.max(0,Math.min(255,r)); g=Math.max(0,Math.min(255,g)); b=Math.max(0,Math.min(255,b)); return '#' + ((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); }
+function fitCanvas(c){ const r = c.getBoundingClientRect(); c.width = Math.max(1, r.width*DPR); c.height = Math.max(1, r.height*DPR); const ctx = c.getContext('2d'); ctx.setTransform(DPR,0,0,DPR,0,0); return {ctx, w:r.width, h:r.height}; }
+
+/* ---------- HERO: ions vs microbes ---------- */
+(function hero(){
+  const c = $('#heroCanvas'), hero = $('#hero'), counter = $('#zapCount');
+  let ctx, W, H, microbes = [], ions = [], bits = [], zapped = 0, visible = true, mouse = null;
+  const COLS = ['#7B5BD6','#3FA37A','#B65AC9','#5A8FD8'];
+  function resize(){ ({ctx, w:W, h:H} = fitCanvas(c)); const n = Math.round(Math.max(12, Math.min(30, W*H/40000))); while (microbes.length < n) microbes.push(newMicrobe()); microbes.length = n; }
+  function newMicrobe(edge){ return {x: edge ? (Math.random()<.5 ? -30 : W+30) : rand(0,W), y: rand(0,H), vx: rand(-.25,.25), vy: rand(-.2,.2), s: rand(7,13), rot: rand(0,6.3), vr: rand(-.01,.01), type: Math.random()<.55 ? 'b' : 's', col: COLS[Math.random()*COLS.length|0], hp: 1}; }
+  function emit(x, y, n){ for (let i=0;i<n;i++){ const a = rand(0, 6.3), sp = rand(.8, 2.6); ions.push({x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp, life: rand(160,260), r: rand(2.6,4.4)}); } }
+  hero.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); mouse = {x: e.clientX - r.left, y: e.clientY - r.top}; emit(mouse.x, mouse.y, 2); });
+  hero.addEventListener('pointerdown', e => { const r = c.getBoundingClientRect(); emit(e.clientX - r.left, e.clientY - r.top, 26); });
+  hero.addEventListener('pointerleave', () => mouse = null);
+  new IntersectionObserver(es => visible = es[0].isIntersecting).observe(hero);
+  let auto = 0;
+  function tick(){
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    ctx.clearRect(0,0,W,H);
+    // ambient ions from bottle area
+    if (!reduce && ++auto % 4 === 0){ const st = $('#stage').getBoundingClientRect(), cr = c.getBoundingClientRect(); emit(st.left - cr.left + st.width*rand(.35,.65), st.top - cr.top + st.height*rand(.3,.7), 1); }
+    for (const m of microbes){
+      if (!reduce){ m.x += m.vx; m.y += m.vy; m.rot += m.vr; }
+      if (m.x < -40) m.x = W + 40; if (m.x > W + 40) m.x = -40; if (m.y < -40) m.y = H + 40; if (m.y > H + 40) m.y = -40;
+      const a = .55*m.hp + .1;
+      if (m.type === 'b') drawBacterium(ctx, m.x, m.y, m.s, m.rot, m.col, a); else drawSpore(ctx, m.x, m.y, m.s*.8, m.rot, m.col, a);
+    }
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = ions.length - 1; i >= 0; i--){
+      const p = ions[i];
+      // homing: seek nearest microbe within range
+      let best = null, bd = 260*260;
+      for (const m of microbes){ const dx = m.x - p.x, dy = m.y - p.y, dd = dx*dx + dy*dy; if (dd < bd){ bd = dd; best = m; } }
+      if (best){ const d = Math.sqrt(bd) || 1; p.vx += (best.x - p.x)/d*.09; p.vy += (best.y - p.y)/d*.09; }
+      const sp = Math.hypot(p.vx, p.vy); if (sp > 3.2){ p.vx *= 3.2/sp; p.vy *= 3.2/sp; }
+      p.x += p.vx; p.y += p.vy; p.vx *= .99; p.vy *= .99; p.life--;
+      for (const m of microbes){ const dx = m.x - p.x, dy = m.y - p.y; if (dx*dx + dy*dy < (m.s*2)**2){ m.hp -= .2; p.life = 0;
+        if (m.hp <= 0){ for (let k=0;k<14;k++) bits.push({x:m.x,y:m.y,vx:rand(-2.5,2.5),vy:rand(-2.5,2.5),life:rand(20,40),col:m.col}); Object.assign(m, newMicrobe(true)); zapped++; counter.textContent = zapped; } break; } }
+      if (p.life <= 0){ ions.splice(i,1); continue; }
+      const al = Math.min(1, p.life/50);
+      const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5); g.addColorStop(0,'rgba(235,250,255,'+al+')'); g.addColorStop(.25,'rgba(92,203,255,'+al*.9+')'); g.addColorStop(1,'rgba(92,203,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*5,0,7); ctx.fill();
+      ctx.strokeStyle = 'rgba(92,203,255,' + al*.35 + ')'; ctx.lineWidth = p.r*.9; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx*5, p.y - p.vy*5); ctx.stroke();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    for (let i = bits.length - 1; i >= 0; i--){ const b = bits[i]; b.x += b.vx; b.y += b.vy; b.life--; if (b.life <= 0){ bits.splice(i,1); continue; } ctx.globalAlpha = b.life/40; ctx.fillStyle = b.col; ctx.fillRect(b.x, b.y, 2.5, 2.5); }
+    ctx.globalAlpha = 1;
+    if (ions.length > 600) ions.splice(0, ions.length - 600);
+  }
+  resize(); addEventListener('resize', resize);
+  tick();
+  // bottle tilt
+  const bottle = $('#bottle'), stage = $('#stage');
+  stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5; bottle.style.transform = `rotateY(${x*22}deg) rotateX(${-y*14}deg)`; });
+  stage.addEventListener('pointerleave', () => bottle.style.transform = '');
+})();
+
+/* ---------- PROBLEM: lens ---------- */
+(function lens(){
+  const box = $('#lens'), c = $('#lensCanvas');
+  let drawn = false, idle = true, t = 0;
+  function draw(){
+    const {ctx, w, h} = fitCanvas(c);
+    ctx.fillStyle = 'rgba(70,80,60,.12)'; ctx.fillRect(0,0,w,h);
+    // texture
+    for (let i=0;i<1400;i++){ ctx.fillStyle = 'rgba(60,70,50,' + rand(.04,.16) + ')'; ctx.fillRect(rand(0,w), rand(0,h), rand(.6,2), rand(.6,2)); }
+    drawMoldBlob(ctx, w*.08, h*.1, w*.14, .55); drawMoldBlob(ctx, w*.92, h*.86, w*.16, .5); drawMoldBlob(ctx, w*.55, h*.75, w*.08, .35);
+    const cols = ['#5E3FB0','#2F8F6A','#9C3FB6','#3D6FC2','#B0702E'];
+    for (let i=0;i<70;i++){ const x = rand(0,w), y = rand(0,h*.9), s = rand(4,9), col = cols[Math.random()*cols.length|0];
+      Math.random() < .55 ? drawBacterium(ctx, x, y, s, rand(0,6.3), col, .9) : drawSpore(ctx, x, y, s*.7, rand(0,6.3), col, .9); }
+    drawn = true;
+  }
+  function setPos(x, y){ box.style.setProperty('--x', x + 'px'); box.style.setProperty('--y', y + 'px'); }
+  function setR(){ box.style.setProperty('--r', Math.max(70, Math.min(120, box.clientWidth*.2)) + 'px'); }
+  box.addEventListener('pointermove', e => { idle = false; const r = box.getBoundingClientRect(); setPos(e.clientX - r.left, e.clientY - r.top); });
+  box.addEventListener('pointerdown', e => { idle = false; box.setPointerCapture(e.pointerId); const r = box.getBoundingClientRect(); setPos(e.clientX - r.left, e.clientY - r.top); });
+  box.addEventListener('pointerleave', () => idle = true);
+  function loop(){ if (idle){ t += .012; const w = box.clientWidth, h = box.clientHeight; setPos(w*.5 + Math.cos(t)*w*.28, h*.48 + Math.sin(t*1.6)*h*.22); } requestAnimationFrame(loop); }
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !drawn){ draw(); setR(); } }).observe(box);
+  addEventListener('resize', () => { if (drawn){ draw(); setR(); } });
+  setR(); if (!reduce) loop(); else setPos(box.clientWidth*.5, box.clientHeight*.5);
+})();
+
+/* ---------- SOLUTION: compare + colors ---------- */
+(function compare(){
+  const cmp = $('#compare'), range = $('#compareRange'), mold = $('#moldCanvas'), clean = $('#cleanCanvas');
+  const colors = [['Areia','#E9E4DA'],['Branco Gelo','#F4F3EE'],['Azul Sereno','#BFD3EA'],['Verde Sálvia','#C6D3BF'],['Lavanda','#D6CCE8'],['Pêssego','#F2D2BE'],['Amarelo Suave','#F3E3A8'],['Cinza Urbano','#B9BCC3']];
+  const sw = $('#swatches'), name = $('#colorName');
+  colors.forEach(([n, hex], i) => { const b = document.createElement('button'); b.className = 'sw'; b.style.background = hex; b.setAttribute('aria-pressed', i===0); b.setAttribute('aria-label', n); b.title = n;
+    b.onclick = () => { $$('.sw', sw).forEach(x => x.setAttribute('aria-pressed', x===b)); cmp.style.setProperty('--wall', hex); name.textContent = n + ' · cor inalterada'; }; sw.appendChild(b); });
+  cmp.style.setProperty('--wall', colors[0][1]);
+  function setPos(v){ cmp.style.setProperty('--pos', v + '%'); }
+  range.addEventListener('input', () => setPos(range.value));
+  let drawn = false;
+  function draw(){
+    let {ctx, w, h} = fitCanvas(mold);
+    // dampness gradient at bottom/corners
+    let g = ctx.createLinearGradient(0,h,0,h*.45); g.addColorStop(0,'rgba(60,66,50,.35)'); g.addColorStop(1,'rgba(60,66,50,0)'); ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    g = ctx.createRadialGradient(0,0,0,0,0,w*.45); g.addColorStop(0,'rgba(40,46,36,.5)'); g.addColorStop(1,'rgba(40,46,36,0)'); ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    [[.04,.06,.16],[.2,.03,.1],[.06,.75,.18],[.3,.85,.14],[.55,.9,.12],[.85,.82,.16],[.96,.1,.12],[.75,.05,.1],[.45,.35,.06],[.62,.6,.05]].forEach(([x,y,r]) => drawMoldBlob(ctx, x*w, y*h, r*w, .9));
+    // drips
+    ctx.strokeStyle = 'rgba(50,56,44,.28)'; ctx.lineCap = 'round';
+    for (let i=0;i<26;i++){ const x = rand(0,w), y0 = rand(0,h*.12); ctx.lineWidth = rand(1,3); ctx.beginPath(); ctx.moveTo(x,y0); ctx.bezierCurveTo(x+rand(-4,4), y0+40, x+rand(-6,6), y0+80, x+rand(-3,3), y0 + rand(40,h*.35)); ctx.stroke(); }
+    const cols = ['#5E3FB0','#2F8F6A','#9C3FB6','#3D6FC2'];
+    for (let i=0;i<34;i++){ const x = rand(0,w), y = rand(0,h*.88), s = rand(3,6); Math.random()<.5 ? drawBacterium(ctx,x,y,s,rand(0,6.3),cols[i%4],.75) : drawSpore(ctx,x,y,s*.7,rand(0,6.3),cols[i%4],.75); }
+    ({ctx, w, h} = fitCanvas(clean));
+    for (let i=0;i<30;i++){ const x = rand(0,w), y = rand(0,h*.88), r = rand(1.5,3.5);
+      const gg = ctx.createRadialGradient(x,y,0,x,y,r*4); gg.addColorStop(0,'rgba(255,255,255,.95)'); gg.addColorStop(.4,'rgba(92,203,255,.6)'); gg.addColorStop(1,'rgba(92,203,255,0)'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x,y,r*4,0,7); ctx.fill(); }
+    drawn = true;
+  }
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !drawn){ draw(); if (!reduce) intro(); } }, {threshold:.3}).observe(cmp);
+  addEventListener('resize', () => { if (drawn) draw(); });
+  function intro(){ const t0 = performance.now(); const f = t => { const p = Math.min((t - t0)/1800, 1); const v = 50 + Math.sin(p*Math.PI*2)*22*(1-p); setPos(v); range.value = v; if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+})();
+
+/* ---------- MECHANISM tabs ---------- */
+(function mech(){
+  const vis = $('#mechVis'), label = $('#mechLabel'), tabs = $$('#mechTabs .tab');
+  const names = ['Membrana celular','Proteínas e enzimas','Estresse oxidativo','DNA e metabolismo'];
+  let cur = 1, timer;
+  function set(n, user){ cur = n; vis.dataset.step = n; label.textContent = n + ' · ' + names[n-1]; tabs.forEach(t => t.setAttribute('aria-selected', +t.dataset.step === n)); if (user) clearInterval(timer); }
+  tabs.forEach(t => t.addEventListener('click', () => set(+t.dataset.step, true)));
+  $('#mechTabs').addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); set(cur % 4 + 1, true); tabs[cur-1].focus(); } if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); set((cur + 2) % 4 + 1, true); tabs[cur-1].focus(); } });
+  if (!reduce) new IntersectionObserver(es => { clearInterval(timer); if (es[0].isIntersecting) timer = setInterval(() => set(cur % 4 + 1), 3800); }, {threshold:.4}).observe(vis);
+})();
+
+/* ---------- PROOF: protection chips + timeline ---------- */
+(function proof(){
+  const gtxt = ['Protege o filme seco da tinta contra a proliferação de fungos.',
+    'Protege a superfície pintada contra a proliferação de bactérias.',
+    'Ajuda a manter as paredes de ambientes úmidos livres das manchas de mofo.',
+    'Protege cantos, tetos e áreas pouco ventiladas contra o bolor.',
+    'Também protege contra algas, comuns em áreas úmidas e no litoral.'];
+  const gb = $$('#guard button');
+  gb.forEach(b => b.addEventListener('click', () => { gb.forEach(x => x.setAttribute('aria-pressed', x === b)); $('#guardTxt').textContent = gtxt[+b.dataset.g]; }));
+  // timeline
+  const tl = $('#timeline'), bad = [18,35,55,72,88,100], good = [3,3,3,3,3,3];
+  bad.forEach((v,i) => { const d = document.createElement('div'); d.innerHTML = '<div class="tl-pair"><i data-h="'+v+'"></i><i class="b" data-h="'+good[i]+'"></i></div>'; tl.appendChild(d); });
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ $$('i', tl).forEach((el,i) => setTimeout(() => el.style.height = el.dataset.h + '%', i*90)); o.disconnect(); } }, {threshold:.5}).observe(tl);
+})();
+
+/* ---------- AMBIENTES ---------- */
+(function envs(){
+  const data = [
+    ['1778097105951-713895cf5b64','Casas com crianças e pets','Mais proteção para quem você ama, todos os dias.','casa'],
+    ['1752652010791-3a4fdf86aa58','Quartos','Paredes protegidas onde você dorme e descansa.','casa'],
+    ['1750271335304-8640633f5cde','Banheiros','Onde a umidade favorece mofo e manchas.','casa'],
+    ['1628191013647-5640e14ded54','Cozinhas','Mais higiene nas áreas de preparo e armazenamento.','casa'],
+    ['1758687126864-96b61e1b3af0','Salas','O lugar onde a família passa mais tempo junto.','casa'],
+    ['1576671081741-c538eafccfff','Clínicas','Paredes protegidas em recepções e salas de atendimento.','saude'],
+    ['1631217868264-e5b90bb7e133','Consultórios','Superfícies protegidas no dia a dia do atendimento.','saude'],
+    ['1636202339022-7d67f7447e3a','Escolas','Mais proteção para alunos, professores e equipe.','negocio'],
+    ['1723117417879-2effcca63cda','Academias','Ambientes úmidos e de alto tráfego.','negocio'],
+    ['1778940517363-ddf1e954cfc8','Restaurantes','Mais higiene para clientes e equipe.','negocio'],
+    ['1704440305758-4adae3af55ed','Escritórios','Ambientes mais limpos e produtivos.','negocio']
+  ];
+  const box = $('#envs');
+  const U = (id, w) => 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&q=80&w=' + w;
+  data.forEach(([id, t, d, cat], i) => { const a = document.createElement('article'); a.className = 'env rv' + (i===0 ? ' featured' : ''); a.dataset.cat = cat; a.tabIndex = 0;
+    const sizes = i === 0 ? '(max-width:900px) 100vw, 600px' : '(max-width:900px) 50vw, 300px';
+    a.innerHTML = '<img src="' + U(id, 800) + '" srcset="' + [480, 800, 1200, 1600].map(w => U(id, w) + ' ' + w + 'w').join(', ') + '" sizes="' + sizes + '" alt="' + t + '" loading="lazy" decoding="async"><div class="cap"><b>' + t + '</b><span>' + d + '</span></div>'; box.appendChild(a); io.observe(a); });
+  $$('.filters button').forEach(b => b.addEventListener('click', () => { $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x===b)); const f = b.dataset.f;
+    $$('.env', box).forEach(e => { const show = f === 'all' || e.dataset.cat === f; e.classList.toggle('hide', !show); e.classList.toggle('featured', f === 'all' && e === box.firstChild); }); }));
+})();
+
+/* ---------- VIDEOS ---------- */
+(function vids(){
+  const list = [['video1.mp4','Misturando na lata de tinta'],['video2.mp4','Demonstração na loja'],['video3.mp4','Você pinta. A nanotecnologia protege'],['video4.mp4','A ciência da prata'],['video5.mp4','BMAX Defense']];
+  const box = $('#reels');
+  list.forEach(([f, t]) => { const d = document.createElement('div'); d.className = 'reel';
+    d.innerHTML = '<video src="assets/video/' + f + '#t=0.8" preload="metadata" playsinline controls></video><button class="play" aria-label="Assistir: ' + t + '"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i><em>' + t + '</em></button>';
+    const v = $('video', d); v.controls = false;
+    $('.play', d).onclick = () => { $$('#reels video').forEach(o => { if (o !== v){ o.pause(); o.parentElement.classList.remove('playing'); o.controls = false; } }); v.controls = true; v.play(); d.classList.add('playing'); };
+    v.addEventListener('ended', () => { d.classList.remove('playing'); v.controls = false; });
+    box.appendChild(d); });
+  const step = () => box.firstElementChild.getBoundingClientRect().width + 18;
+  $('#rPrev').onclick = () => box.scrollBy({left: -step(), behavior: 'smooth'});
+  $('#rNext').onclick = () => box.scrollBy({left: step(), behavior: 'smooth'});
+})();
+
+/* ---------- COMPRA ONLINE ---------- */
+/* Cole aqui os links do checkout quando a plataforma estiver pronta.
+   Enquanto estiverem vazios, o botão abre o WhatsApp com o pedido. */
+const CHECKOUT = { '36': '', '180': '' };
+$$('[data-buy]').forEach(a => {
+  const k = a.dataset.buy, url = CHECKOUT[k];
+  a.href = url || waLink('Olá! Quero comprar o frasco de ' + k + ' g do BMAX Defense (frete grátis).');
+  a.target = '_blank'; a.rel = 'noopener';
+});
+
+/* ---------- CADASTRO DE REVENDA ---------- */
+(function lead(){
+  const f = $('#leadForm'), msg = $('#lfMsg'), doc = f.elements.doc;
+  const only = v => (v || '').replace(/\D/g, '');
+  function tipo(){ return f.elements.tipo.value; }
+  function syncTipo(){ const pj = tipo() === 'PJ';
+    $('#docLbl').textContent = pj ? 'CNPJ' : 'CPF';
+    doc.placeholder = pj ? '00.000.000/0000-00' : '000.000.000-00';
+    $('#empWrap').hidden = !pj; }
+  $$('input[name=tipo]', f).forEach(r => r.addEventListener('change', syncTipo));
+  doc.addEventListener('input', () => { let d = only(doc.value).slice(0, tipo() === 'PJ' ? 14 : 11);
+    doc.value = tipo() === 'PJ'
+      ? d.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2')
+      : d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); });
+  f.elements.uf.addEventListener('input', e => e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, ''));
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = n => (f.elements[n].value || '').trim(), pj = tipo() === 'PJ';
+    const checks = [
+      ['nome', v('nome').length >= 3],
+      ['doc', only(v('doc')).length === (pj ? 14 : 11)],
+      ['cidade', v('cidade').length >= 2],
+      ['uf', /^[A-Z]{2}$/.test(v('uf'))],
+      ['tel', only(v('tel')).length >= 10],
+      ['email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))]
+    ];
+    if (pj) checks.splice(1, 0, ['empresa', v('empresa').length >= 2]);
+    let first = null;
+    checks.forEach(([n, ok]) => { f.elements[n].setAttribute('aria-invalid', !ok); if (!ok && !first) first = f.elements[n]; });
+    if (first){ msg.className = 'msg full err'; msg.textContent = 'Confira os campos destacados.'; first.focus(); return; }
+    const txt = 'Olá! Quero receber as condições comerciais do BMAX Defense.\n\n' +
+      'Tipo: ' + (pj ? 'Pessoa jurídica' : 'Pessoa física') + '\n' +
+      'Nome: ' + v('nome') + '\n' + (pj ? 'Empresa: ' + v('empresa') + '\n' : '') +
+      (pj ? 'CNPJ: ' : 'CPF: ') + v('doc') + '\n' +
+      'Perfil: ' + v('perfil') + '\n' +
+      'Cidade: ' + v('cidade') + ' / ' + v('uf') + '\n' +
+      'WhatsApp: ' + v('tel') + '\n' + 'E-mail: ' + v('email') + '\n' +
+      'Volume mensal: ' + v('vol');
+    window.open(waLink(txt), '_blank', 'noopener');
+    msg.className = 'msg full ok'; msg.textContent = 'Pronto! Abrimos o WhatsApp com os seus dados. É só enviar a mensagem.';
+  });
+  $$('input', f).forEach(el => el.addEventListener('input', () => el.removeAttribute('aria-invalid')));
+  syncTipo();
+})();
+
+/* ---------- FLOWCHART ---------- */
+(function flow(){
+  const root = $('#flow2'), nodes = $$('.f-node', root), fill = $('#fFill'), play = $('#fPlay');
+  const steps = [
+    ['Agite bem o frasco','O BMAX Defense é um aditivo concentrado. Agite o frasco antes de abrir para garantir a dispersão dos ativos.',['Frasco de 36 g ou 180 g','Suspensão líquida','Sem cheiro']],
+    ['Adicione 1% na lata','Na embalagem original da tinta à base d\'água, adicione 1% sobre o peso total e misture até a completa dispersão.',['1% sobre o peso da tinta','Qualquer marca base água','Misture bem']],
+    ['Pinte como sempre','Siga a diluição do fabricante e aplique com pincel, rolo ou pistola. Nada muda na sua pintura.',['Mesma cor e brilho','Mesma textura','Mesmo rendimento']],
+    ['A tinta seca e forma o filme','A água evapora e a tinta forma um filme seco contínuo. A nanotecnologia de prata fica presa na resina da tinta.',['Secagem normal','Prata fixa na resina','Não evapora com o tempo']],
+    ['Proteção que continua agindo','Os íons de prata (Ag+) seguem ativos no filme seco, protegendo a superfície pintada contra fungos, bactérias, mofo, bolor e algas.',['Fungos e bactérias','Mofo, bolor e algas','3 a 5 anos em ambientes internos']]
+  ];
+  const DUR = 4500, bar = $('#fBar').parentElement;
+  let i = 0, timer = null;
+  function runBar(){ bar.classList.remove('on'); void bar.offsetWidth; if (timer){ bar.style.setProperty('--dur', DUR + 'ms'); bar.classList.add('on'); } }
+  function set(n){ i = (n + 5) % 5; root.dataset.i = i;
+    nodes.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.classList.toggle('done', k < i); });
+    fill.style.width = (i / 4 * 100) + '%';
+    $('#fTag').textContent = 'Etapa ' + (i + 1) + ' de 5'; $('#fTitle').textContent = steps[i][0]; $('#fText').textContent = steps[i][1];
+    $('#fChips').innerHTML = steps[i][2].map(c => '<li>' + c + '</li>').join('');
+    runBar(); }
+  function stop(){ clearInterval(timer); timer = null; bar.classList.remove('on'); play.setAttribute('aria-pressed', false); play.textContent = '▶ Ver animação'; }
+  function start(){ stop(); timer = setInterval(() => set(i + 1), DUR); play.setAttribute('aria-pressed', true); play.textContent = '❚❚ Pausar'; runBar(); }
+  nodes.forEach((b, k) => b.addEventListener('click', () => { stop(); set(k); }));
+  $('#fPrev').onclick = () => { stop(); set(i - 1); };
+  $('#fNext').onclick = () => { stop(); set(i + 1); };
+  play.onclick = () => timer ? stop() : start();
+  root.addEventListener('keydown', e => { if (e.target.classList.contains('f-node') && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')){ e.preventDefault(); stop(); set(i + (e.key === 'ArrowRight' ? 1 : -1)); nodes[i].focus(); } });
+  let auto = false;
+  if (!reduce) new IntersectionObserver(es => { if (es[0].isIntersecting && !auto){ auto = true; start(); } else if (!es[0].isIntersecting && timer) stop(); }, {threshold:.5}).observe(root);
+  set(0);
+})();
+
+/* ---------- PRICE BARS ---------- */
+(function bars(){
+  const b = $('#bars'), max = 115;
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ $$('i', b).forEach((el,i) => setTimeout(() => el.style.width = (el.dataset.w/max*100) + '%', i*150)); o.disconnect(); } }, {threshold:.5}).observe(b);
+})();
+
+/* WA bubble */
+setTimeout(() => { const b = $('#waBubble'); b.classList.add('show'); setTimeout(() => b.classList.remove('show'), 6000); }, 9000);
+})();
+</script>
+</body>
+</html>
