@@ -1810,107 +1810,75 @@ $$('[data-buy]').forEach(a => {
 setTimeout(() => { const b = $('#waBubble'); b.classList.add('show'); setTimeout(() => b.classList.remove('show'), 6000); }, 9000);
 })();
 </script>
-<!-- PINTURA AO ROLAR: o que ainda não foi "pintado" fica em cinza; rolos descem e pintam as cores -->
+<!-- PINTURA AO ROLAR: o fundo de cada seção é pintado por trás do texto, os destaques dos títulos são pintados e a barra do topo é uma pincelada com rolinho -->
 <style>
-#paintLayer{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}
-#paintLayer[hidden]{display:none}
-.pl-lane{position:absolute;bottom:0;-webkit-backdrop-filter:grayscale(1) contrast(.92) brightness(1.06);backdrop-filter:grayscale(1) contrast(.92) brightness(1.06);background:rgba(226,221,210,.32);
-  -webkit-mask:var(--edge) 0 0/100% 64px no-repeat,linear-gradient(#000,#000) 0 63px/100% 100% no-repeat;mask:var(--edge) 0 0/100% 64px no-repeat,linear-gradient(#000,#000) 0 63px/100% 100% no-repeat;will-change:transform}
-.pl-roller{position:absolute;top:0;left:0;will-change:transform;filter:drop-shadow(0 10px 14px rgba(8,11,44,.35))}
-.pl-roller svg{display:block;width:100%;height:auto}
+#progress{display:none}
+#brushbar{position:fixed;left:0;top:0;width:100%;height:9px;z-index:61;pointer-events:none}
+#brushbar .bb-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--bbc,#F5B32A);transition:background-color .6s;
+  -webkit-mask:var(--bbm) 0 0/220px 100% repeat-x;mask:var(--bbm) 0 0/220px 100% repeat-x}
+#brushbar .bb-tip{position:absolute;top:-3px;left:0;width:34px;height:24px;transform:translateX(-26px);filter:drop-shadow(0 3px 4px rgba(8,11,44,.35))}
+#brushbar .bb-tip rect.c{fill:var(--bbc,#F5B32A);transition:fill .6s}
+.pcover{position:absolute;inset:0;z-index:0;pointer-events:none;
+  -webkit-backdrop-filter:grayscale(1) contrast(.9) brightness(1.05);backdrop-filter:grayscale(1) contrast(.9) brightness(1.05);background:rgba(226,221,210,.34);
+  -webkit-mask:var(--pe) var(--px,0px) 0/150px 100% no-repeat,linear-gradient(#000,#000) calc(var(--px,0px) + 149px) 0/100% 100% no-repeat;
+          mask:var(--pe) var(--px,0px) 0/150px 100% no-repeat,linear-gradient(#000,#000) calc(var(--px,0px) + 149px) 0/100% 100% no-repeat}
+.band>.wrap{position:relative;z-index:1}
+.h2 em.pp{background-size:var(--hp,100%) 100%;background-position:left center;transition:color .35s}
+.dark .h2 em.pp:not(.on){color:#fff}
 </style>
-<div id="paintLayer" aria-hidden="true" hidden></div>
+<div id="brushbar" aria-hidden="true"><div class="bb-fill"></div><svg class="bb-tip" viewBox="0 0 34 24"><rect x="20" y="0" width="3" height="14" rx="1.5" fill="#9AA1B2"/><rect x="18" y="12" width="7" height="12" rx="3" fill="#2A2F3F"/><rect class="c" x="2" y="1" width="20" height="9" rx="4"/><rect x="4" y="2.5" width="16" height="2" rx="1" fill="#fff" opacity=".45"/></svg></div>
 <script>
 (() => {
-  const forced = /[?&]pintar\b/.test(location.search);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches && !forced) return;
-  const layer = document.getElementById('paintLayer');
-  // borda da tinta: faixa irregular + escorridos (preto = já pintado, branco = ainda cinza)
-  const edges = [0,1,2,3].map(k => {
-    let d = 'M0 64V', x = 0, p = '';
-    const pts = [];
-    for (let i = 0; i <= 20; i++) pts.push([i*5, 8 + Math.sin(i*1.9 + k*2.3)*4 + Math.sin(i*4.7 + k)*2]);
-    p = 'M0 ' + pts[0][1] + pts.slice(1).map(q => 'L' + q[0] + ' ' + q[1].toFixed(1)).join('') + 'V64H0z';
-    // escorridos (buracos na máscara)
-    let drips = '';
-    [[14+k*9,38],[47-k*5,22],[71+k*4,50],[88-k*3,30]].forEach(([dx,len],i) => {
-      if ((i + k) % 4 === 3) return;
-      const w = 2.2 + ((i*7+k)%3)*.7;
-      drips += `<path d="M${dx-w} 6V${len-w}a${w} ${w*1.3} 0 0 0 ${w*2} 0V6z" fill="black"/>`;
-    });
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 64" preserveAspectRatio="none"><path d="${p}" fill="white"/>${drips}</svg>`;
-    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  const bar = document.getElementById('brushbar'), fill = bar.querySelector('.bb-fill'), tip = bar.querySelector('.bb-tip');
+  const svgURL = s => 'url("data:image/svg+xml,' + encodeURIComponent(s) + '")';
+  // borda áspera da pincelada da barra (repete na horizontal)
+  let top = 'M0 ' + 2, bot = '';
+  for (let x = 0; x <= 220; x += 4){ top += ' L' + x + ' ' + (1 + Math.abs(Math.sin(x*.37))*2.4).toFixed(1); }
+  for (let x = 220; x >= 0; x -= 4){ bot += ' L' + x + ' ' + (9 - Math.abs(Math.sin(x*.29+1))*2.6).toFixed(1); }
+  bar.style.setProperty('--bbm', svgURL(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 10" preserveAspectRatio="none"><path d="${top}${bot}Z" fill="white"/></svg>`));
+  // borda da pincelada nas seções: fios do rolo (à esquerda já pintado, à direita ainda cru)
+  let d = 'M150 0', seed = 7; const rnd = () => (seed = (seed*9301 + 49297) % 233280) / 233280;
+  for (let y = 0; y <= 1000; y += 6){ const spike = rnd() < .18 ? rnd()*40 : 0; d += ` L${(48 + rnd()*26 + spike).toFixed(1)} ${y}`; }
+  d += ' L150 1000Z';
+  const edge = svgURL(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 1000" preserveAspectRatio="none"><path d="${d}" fill="white"/></svg>`);
+  const secs = [...document.querySelectorAll('main > section')].filter(s => !s.matches('.hero,.stats'));
+  const colors = ['#F5B32A','#3D43C4','#16A34A','#F5B32A','#5CCBFF','#3D43C4','#F5B32A','#16A34A'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]pintar\b/.test(location.search);
+  const items = [];
+  if (!reduce) secs.forEach(s => {
+    if (getComputedStyle(s).position === 'static') s.style.position = 'relative';
+    const c = document.createElement('div'); c.className = 'pcover'; c.setAttribute('aria-hidden','true'); c.style.setProperty('--pe', edge);
+    s.prepend(c); items.push({s, c, done:false});
   });
-  const cols = [['#F5B32A','#FFD36B','#C98A10'],['#2E3192','#5157D6','#1B1E66'],['#F5B32A','#FFD36B','#C98A10'],['#16A34A','#4ADE80','#0E6B31']];
-  const rollerSVG = (i) => { const [c,h,s] = cols[i % cols.length]; return `<svg viewBox="0 0 300 200"><defs><linearGradient id="plc${i}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${h}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${s}"/></linearGradient><linearGradient id="plh${i}" x1="0" x2="1"><stop offset="0" stop-color="#2A2F3F"/><stop offset=".5" stop-color="#4A5166"/><stop offset="1" stop-color="#1C2030"/></linearGradient></defs>
-    <path d="M150 62V96H292V150H282" fill="none" stroke="#A9B0C0" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M150 62V96H292V150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
-    <rect x="138" y="0" width="24" height="66" rx="11" fill="url(#plh${i})"/><rect x="134" y="56" width="32" height="10" rx="4" fill="#8C93A4"/>
-    <rect x="10" y="128" width="274" height="56" rx="16" fill="url(#plc${i})"/>
-    <rect x="18" y="136" width="258" height="8" rx="4" fill="#fff" opacity=".35"/>
-    <g fill="${s}" opacity=".35">${Array.from({length:22},(_,j)=>`<circle cx="${24+j*12}" cy="${160+(j%3)*7}" r="2.2"/>`).join('')}</g>
-    <ellipse cx="284" cy="156" rx="7" ry="28" fill="#8C93A4"/></svg>`; };
-  let lanes = [], W = 0, H = 0;
-  function build(){
-    W = innerWidth; H = innerHeight;
-    const n = W < 560 ? 2 : W < 1000 ? 3 : 4;
-    const lw = W / n;
-    layer.innerHTML = '';
-    lanes = Array.from({length:n}, (_, i) => {
-      const el = document.createElement('div'); el.className = 'pl-lane';
-      const x0 = Math.round(i*lw), x1 = Math.round((i+1)*lw);
-      el.style.cssText = `left:${x0}px;width:${x1-x0}px;top:0;height:${H+80}px;--edge:${edges[i%4]}`;
-      const r = document.createElement('div'); r.className = 'pl-roller';
-      const rw = Math.min(lw * .88, 300); r.style.width = rw + 'px';
-      r.innerHTML = rollerSVG(i);
-      layer.append(el, r);
-      return {el, r, x: i*lw + (lw - rw)/2, rw, ph: i*1.7 + (i%2)*.9, lag: (i%2 ? 46 : 0) + (i===2 ? 22 : 0)};
-    });
-    layer.hidden = false;
-  }
-  // painted = até onde (em px do documento) a parede já foi pintada; só aumenta
-  let painted = 0, target = 0, idleT = 0, anim = 0, last = 0;
-  const docH = () => document.documentElement.scrollHeight;
-  function render(){
-    const sy = scrollY;
-    let any = false;
-    for (const L of lanes){
-      const wob = Math.sin(painted/160 + L.ph) * 22;
-      const edgeDoc = painted - L.lag + wob;              // borda desta faixa no documento
-      const y = Math.max(-80, edgeDoc - sy);               // na tela
-      L.el.style.transform = `translateY(${y.toFixed(1)}px)`;
-      const vis = y < H + 10 && edgeDoc < docH() - 2;
-      L.el.style.visibility = vis ? '' : 'hidden';
-      const ry = y - L.rw * (186/300) + 10;
-      L.r.style.transform = `translate(${L.x.toFixed(1)}px,${ry.toFixed(1)}px) rotate(${(wob*.06).toFixed(2)}deg)`;
-      L.r.style.visibility = vis && y > -20 ? '' : 'hidden';
-      any = any || vis;
+  const ems = reduce ? [] : [...document.querySelectorAll('main > section:not(.hero) .h2 em')].map(e => (e.classList.add('pp'), {e, done:false}));
+  let ticking = false;
+  function frame(){
+    ticking = false;
+    const H = innerHeight, y = scrollY, max = document.documentElement.scrollHeight - H;
+    const p = max > 0 ? y / max : 0;
+    fill.style.width = (p * 100) + '%';
+    tip.style.left = (p * 100) + '%';
+    // cor da tinta = seção atual
+    let cur = 0; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < H * .5) cur = i + 1; });
+    bar.style.setProperty('--bbc', cur ? colors[(cur - 1) % colors.length] : '#F5B32A');
+    for (const it of items){
+      if (it.done) continue;
+      const r = it.s.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, (H * .95 - r.top) / (H * .55)));
+      it.c.style.setProperty('--px', (-150 + k * (r.width + 160)).toFixed(0) + 'px');
+      if (k >= 1){ it.done = true; it.c.remove(); }
     }
-    if (!any && painted >= docH() - 2){ layer.hidden = true; removeEventListener('scroll', onScroll); }
+    for (const m of ems){
+      if (m.done) continue;
+      const r = m.e.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, (H * .9 - r.top) / (H * .3)));
+      m.e.style.setProperty('--hp', (k * 100).toFixed(1) + '%');
+      m.e.classList.toggle('on', k > .35);
+      if (k >= 1){ m.done = true; }
+    }
   }
-  function tick(t){
-    const dt = Math.min(48, t - (last || t)); last = t;
-    const gap = target - painted;
-    if (gap > 0.5){
-      painted += Math.max(gap * (1 - Math.pow(.0035, dt/1000)), Math.min(gap, 900 * dt/1000));
-      render(); anim = requestAnimationFrame(tick);
-    } else { painted = Math.max(painted, target); render(); anim = 0; last = 0; }
-  }
-  function go(){ if (!anim) anim = requestAnimationFrame(tick); }
-  function onScroll(){
-    const sy = scrollY;
-    // ao rolar: pinta até ~70% da tela; os rolos aparecem na parte de baixo
-    let t = sy + H * .7;
-    if (t - painted > H * 1.6) painted = t - H * .9;       // salto (clique no menu): não pinta a página inteira em câmera lenta
-    target = Math.max(target, t);
-    go();
-    clearTimeout(idleT);
-    idleT = setTimeout(() => { target = Math.max(target, scrollY + H + 90); go(); }, 380); // parou de rolar: termina a tela
-  }
-  build(); render();
-  // entrada: os rolos pintam a primeira tela
-  setTimeout(() => { target = scrollY + H + 90; go(); }, 350);
-  addEventListener('scroll', onScroll, {passive:true});
-  addEventListener('resize', () => { const p = painted; build(); painted = p; render(); });
+  const req = () => { if (!ticking){ ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', req, {passive:true}); addEventListener('resize', req); frame();
 })();
 </script>
 </body>
