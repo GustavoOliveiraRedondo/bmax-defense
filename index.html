@@ -1810,5 +1810,108 @@ $$('[data-buy]').forEach(a => {
 setTimeout(() => { const b = $('#waBubble'); b.classList.add('show'); setTimeout(() => b.classList.remove('show'), 6000); }, 9000);
 })();
 </script>
+<!-- PINTURA AO ROLAR: o que ainda não foi "pintado" fica em cinza; rolos descem e pintam as cores -->
+<style>
+#paintLayer{position:fixed;inset:0;z-index:45;pointer-events:none;overflow:hidden}
+#paintLayer[hidden]{display:none}
+.pl-lane{position:absolute;bottom:0;-webkit-backdrop-filter:grayscale(1) contrast(.92) brightness(1.06);backdrop-filter:grayscale(1) contrast(.92) brightness(1.06);background:rgba(226,221,210,.32);
+  -webkit-mask:var(--edge) 0 0/100% 64px no-repeat,linear-gradient(#000,#000) 0 63px/100% 100% no-repeat;mask:var(--edge) 0 0/100% 64px no-repeat,linear-gradient(#000,#000) 0 63px/100% 100% no-repeat;will-change:transform}
+.pl-roller{position:absolute;top:0;left:0;will-change:transform;filter:drop-shadow(0 10px 14px rgba(8,11,44,.35))}
+.pl-roller svg{display:block;width:100%;height:auto}
+</style>
+<div id="paintLayer" aria-hidden="true" hidden></div>
+<script>
+(() => {
+  const forced = /[?&]pintar\b/.test(location.search);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches && !forced) return;
+  const layer = document.getElementById('paintLayer');
+  // borda da tinta: faixa irregular + escorridos (preto = já pintado, branco = ainda cinza)
+  const edges = [0,1,2,3].map(k => {
+    let d = 'M0 64V', x = 0, p = '';
+    const pts = [];
+    for (let i = 0; i <= 20; i++) pts.push([i*5, 8 + Math.sin(i*1.9 + k*2.3)*4 + Math.sin(i*4.7 + k)*2]);
+    p = 'M0 ' + pts[0][1] + pts.slice(1).map(q => 'L' + q[0] + ' ' + q[1].toFixed(1)).join('') + 'V64H0z';
+    // escorridos (buracos na máscara)
+    let drips = '';
+    [[14+k*9,38],[47-k*5,22],[71+k*4,50],[88-k*3,30]].forEach(([dx,len],i) => {
+      if ((i + k) % 4 === 3) return;
+      const w = 2.2 + ((i*7+k)%3)*.7;
+      drips += `<path d="M${dx-w} 6V${len-w}a${w} ${w*1.3} 0 0 0 ${w*2} 0V6z" fill="black"/>`;
+    });
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 64" preserveAspectRatio="none"><path d="${p}" fill="white"/>${drips}</svg>`;
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  });
+  const cols = [['#F5B32A','#FFD36B','#C98A10'],['#2E3192','#5157D6','#1B1E66'],['#F5B32A','#FFD36B','#C98A10'],['#16A34A','#4ADE80','#0E6B31']];
+  const rollerSVG = (i) => { const [c,h,s] = cols[i % cols.length]; return `<svg viewBox="0 0 300 200"><defs><linearGradient id="plc${i}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${h}"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="${s}"/></linearGradient><linearGradient id="plh${i}" x1="0" x2="1"><stop offset="0" stop-color="#2A2F3F"/><stop offset=".5" stop-color="#4A5166"/><stop offset="1" stop-color="#1C2030"/></linearGradient></defs>
+    <path d="M150 62V96H292V150H282" fill="none" stroke="#A9B0C0" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M150 62V96H292V150" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="138" y="0" width="24" height="66" rx="11" fill="url(#plh${i})"/><rect x="134" y="56" width="32" height="10" rx="4" fill="#8C93A4"/>
+    <rect x="10" y="128" width="274" height="56" rx="16" fill="url(#plc${i})"/>
+    <rect x="18" y="136" width="258" height="8" rx="4" fill="#fff" opacity=".35"/>
+    <g fill="${s}" opacity=".35">${Array.from({length:22},(_,j)=>`<circle cx="${24+j*12}" cy="${160+(j%3)*7}" r="2.2"/>`).join('')}</g>
+    <ellipse cx="284" cy="156" rx="7" ry="28" fill="#8C93A4"/></svg>`; };
+  let lanes = [], W = 0, H = 0;
+  function build(){
+    W = innerWidth; H = innerHeight;
+    const n = W < 560 ? 2 : W < 1000 ? 3 : 4;
+    const lw = W / n;
+    layer.innerHTML = '';
+    lanes = Array.from({length:n}, (_, i) => {
+      const el = document.createElement('div'); el.className = 'pl-lane';
+      const x0 = Math.round(i*lw), x1 = Math.round((i+1)*lw);
+      el.style.cssText = `left:${x0}px;width:${x1-x0}px;top:0;height:${H+80}px;--edge:${edges[i%4]}`;
+      const r = document.createElement('div'); r.className = 'pl-roller';
+      const rw = Math.min(lw * .88, 300); r.style.width = rw + 'px';
+      r.innerHTML = rollerSVG(i);
+      layer.append(el, r);
+      return {el, r, x: i*lw + (lw - rw)/2, rw, ph: i*1.7 + (i%2)*.9, lag: (i%2 ? 46 : 0) + (i===2 ? 22 : 0)};
+    });
+    layer.hidden = false;
+  }
+  // painted = até onde (em px do documento) a parede já foi pintada; só aumenta
+  let painted = 0, target = 0, idleT = 0, anim = 0, last = 0;
+  const docH = () => document.documentElement.scrollHeight;
+  function render(){
+    const sy = scrollY;
+    let any = false;
+    for (const L of lanes){
+      const wob = Math.sin(painted/160 + L.ph) * 22;
+      const edgeDoc = painted - L.lag + wob;              // borda desta faixa no documento
+      const y = Math.max(-80, edgeDoc - sy);               // na tela
+      L.el.style.transform = `translateY(${y.toFixed(1)}px)`;
+      const vis = y < H + 10 && edgeDoc < docH() - 2;
+      L.el.style.visibility = vis ? '' : 'hidden';
+      const ry = y - L.rw * (186/300) + 10;
+      L.r.style.transform = `translate(${L.x.toFixed(1)}px,${ry.toFixed(1)}px) rotate(${(wob*.06).toFixed(2)}deg)`;
+      L.r.style.visibility = vis && y > -20 ? '' : 'hidden';
+      any = any || vis;
+    }
+    if (!any && painted >= docH() - 2){ layer.hidden = true; removeEventListener('scroll', onScroll); }
+  }
+  function tick(t){
+    const dt = Math.min(48, t - (last || t)); last = t;
+    const gap = target - painted;
+    if (gap > 0.5){
+      painted += Math.max(gap * (1 - Math.pow(.0035, dt/1000)), Math.min(gap, 900 * dt/1000));
+      render(); anim = requestAnimationFrame(tick);
+    } else { painted = Math.max(painted, target); render(); anim = 0; last = 0; }
+  }
+  function go(){ if (!anim) anim = requestAnimationFrame(tick); }
+  function onScroll(){
+    const sy = scrollY;
+    // ao rolar: pinta até ~70% da tela; os rolos aparecem na parte de baixo
+    let t = sy + H * .7;
+    if (t - painted > H * 1.6) painted = t - H * .9;       // salto (clique no menu): não pinta a página inteira em câmera lenta
+    target = Math.max(target, t);
+    go();
+    clearTimeout(idleT);
+    idleT = setTimeout(() => { target = Math.max(target, scrollY + H + 90); go(); }, 380); // parou de rolar: termina a tela
+  }
+  build(); render();
+  // entrada: os rolos pintam a primeira tela
+  setTimeout(() => { target = scrollY + H + 90; go(); }, 350);
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', () => { const p = painted; build(); painted = p; render(); });
+})();
+</script>
 </body>
 </html>
