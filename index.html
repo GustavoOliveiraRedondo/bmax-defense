@@ -1678,23 +1678,23 @@ function fitCanvas(c){ const r = c.getBoundingClientRect(); c.width = Math.max(1
 /* ---------- AMBIENTES ---------- */
 (function envs(){
   const data = [
-    ['1778097105951-713895cf5b64','Casas com crianças e pets','Mais proteção para quem você ama, todos os dias.','casa'],
-    ['1752652010791-3a4fdf86aa58','Quartos','Paredes protegidas onde você dorme e descansa.','casa'],
-    ['1750271335304-8640633f5cde','Banheiros','Onde a umidade favorece mofo e manchas.','casa'],
-    ['1628191013647-5640e14ded54','Cozinhas','Mais higiene nas áreas de preparo e armazenamento.','casa'],
-    ['1758687126864-96b61e1b3af0','Salas','O lugar onde a família passa mais tempo junto.','casa'],
-    ['1576671081741-c538eafccfff','Clínicas','Paredes protegidas em recepções e salas de atendimento.','saude'],
-    ['1631217868264-e5b90bb7e133','Consultórios','Superfícies protegidas no dia a dia do atendimento.','saude'],
-    ['1636202339022-7d67f7447e3a','Escolas','Mais proteção para alunos, professores e equipe.','negocio'],
-    ['1723117417879-2effcca63cda','Academias','Ambientes úmidos e de alto tráfego.','negocio'],
-    ['1778940517363-ddf1e954cfc8','Restaurantes','Mais higiene para clientes e equipe.','negocio'],
-    ['1704440305758-4adae3af55ed','Escritórios','Ambientes mais limpos e produtivos.','negocio']
+    ['1768923329958-e789bdd016fa','Casas com crianças e pets','Mais proteção para quem você ama, todos os dias.','casa'],
+    ['1595526114035-0d45ed16cfbf','Quartos','Paredes protegidas onde você dorme e descansa.','casa'],
+    ['1584622650111-993a426fbf0a','Banheiros','Onde a umidade favorece mofo e manchas.','casa'],
+    ['1605433246995-23f532d1e001','Cozinhas','Mais higiene nas áreas de preparo e armazenamento.','casa'],
+    ['1657664072470-99b02c2143f2','Salas','O lugar onde a família passa mais tempo junto.','casa'],
+    ['1519494026892-80bbd2d6fd0d','Clínicas','Paredes protegidas em recepções e salas de atendimento.','saude'],
+    ['1777269749032-d8d458ae594d','Consultórios','Superfícies protegidas no dia a dia do atendimento.','saude'],
+    ['1509062522246-3755977927d7','Escolas','Mais proteção para alunos, professores e equipe.','negocio'],
+    ['1542766788-a2f588f447ee','Academias','Ambientes úmidos e de alto tráfego.','negocio'],
+    ['1582970552008-ac972035ba25','Restaurantes','Mais higiene para clientes e equipe.','negocio'],
+    ['1604328698692-f76ea9498e76','Escritórios','Ambientes mais limpos e produtivos.','negocio']
   ];
   const box = $('#envs');
-  const U = (id, w) => 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&q=80&w=' + w;
+  const U = (id, w) => 'assets/img/amb/' + id + '-' + (w > 700 ? 1200 : 600) + '.jpg';
   data.forEach(([id, t, d, cat], i) => { const a = document.createElement('article'); a.className = 'env rv' + (i===0 ? ' featured' : ''); a.dataset.cat = cat; a.tabIndex = 0;
     const sizes = i === 0 ? '(max-width:900px) 100vw, 600px' : '(max-width:900px) 50vw, 300px';
-    a.innerHTML = '<img src="' + U(id, 800) + '" srcset="' + [480, 800, 1200, 1600].map(w => U(id, w) + ' ' + w + 'w').join(', ') + '" sizes="' + sizes + '" alt="' + t + '" loading="lazy" decoding="async"><div class="cap"><b>' + t + '</b><span>' + d + '</span></div>'; box.appendChild(a); io.observe(a); });
+    a.innerHTML = '<img src="' + U(id, 800) + '" srcset="' + [600, 1200].map(w => U(id, w) + ' ' + w + 'w').join(', ') + '" sizes="' + sizes + '" alt="' + t + '" loading="lazy" decoding="async"><div class="cap"><b>' + t + '</b><span>' + d + '</span></div>'; box.appendChild(a); io.observe(a); });
   $$('.filters button').forEach(b => b.addEventListener('click', () => { $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x===b)); const f = b.dataset.f;
     $$('.env', box).forEach(e => { const show = f === 'all' || e.dataset.cat === f; e.classList.toggle('hide', !show); e.classList.toggle('featured', f === 'all' && e === box.firstChild); }); }));
 })();
