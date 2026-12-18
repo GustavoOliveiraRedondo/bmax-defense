@@ -679,6 +679,13 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
   .sec.resell.dark{background:linear-gradient(180deg,rgba(11,15,58,.55),rgba(11,15,58,.85)),url("assets/img/rolo-ouro.jpg") 70% center/cover no-repeat,#0B0F3A}
   .final .stack img.can2{display:none}
 }
+.btn-ig{background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4);color:#fff;border:0}
+.btn-ig svg,.ig-link svg{width:20px;height:20px}
+.ig-link{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.ig-float{position:fixed;right:24px;bottom:92px;z-index:55;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4);box-shadow:0 10px 24px -8px rgba(221,42,123,.6);transition:transform .2s}
+.ig-float:hover{transform:translateY(-2px) scale(1.05)}.ig-float svg{width:26px;height:26px}
+.swatches{grid-template-columns:repeat(6,1fr)}
+@media (max-width:560px){.swatches{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -724,6 +731,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
       </div>
       <div class="chips rv d3">
         <span class="chip"><i></i>Eficácia testada · normas internacionais</span>
+        <span class="chip"><i></i>Proteção da superfície 24h por dia, 7 dias por semana</span>
         <span class="chip"><i></i>Nanotecnologia de prata</span>
         <span class="chip"><i></i>Sem cheiro</span>
         <span class="chip"><i></i>Não altera cor, textura ou rendimento</span>
@@ -853,7 +861,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
       <article class="step rv"><span class="n">01</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v4l-4 7a4 4 0 0 0 3.5 6h5A4 4 0 0 0 18 14l-4-7V3"/><path d="M7.5 13h9"/></svg></div><h3>Agite e adicione</h3><p>Agite o frasco e adicione na lata de tinta, sobre o peso total.</p><span class="dose">1% p/p</span></article>
       <article class="step rv d1"><span class="n">02</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><path d="M21 3l-9 9"/></svg></div><h3>Misture bem</h3><p>Misture até a completa dispersão. Depois siga a diluição indicada pelo fabricante.</p></article>
       <article class="step rv d2"><span class="n">03</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="2"/><path d="M18 6h3v5h-9v3M10 14h4v7h-4z"/></svg></div><h3>Pinte normalmente</h3><p>Pincel, rolo ou pistola. A água evapora e a tinta forma um filme seco contínuo.</p></article>
-      <article class="step rv d3"><span class="n">04</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Proteção ativa</h3><p>Os íons de prata ficam presos na resina e seguem agindo na superfície pintada.</p></article>
+      <article class="step rv d3"><span class="n">04</span><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Proteção ativa</h3><p>Os íons de prata ficam presos na resina e protegem a superfície 24 horas por dia, 7 dias por semana.</p></article>
     </div>
 
     <div class="mech">
@@ -966,10 +974,10 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
       <div class="h hk" role="columnheader">Característica</div><div class="h cm" role="columnheader">Tinta antimofo comum</div><div class="h bm" role="columnheader">Com BMAX Defense</div>
       <div class="k" role="rowheader">Proteção contra fungos</div><div class="c">Limitada</div><div class="b y">Alta performance</div>
       <div class="k" role="rowheader">Ação antibacteriana</div><div class="c x">Não</div><div class="b y">Sim</div>
-      <div class="k" role="rowheader">Proteção contra algas</div><div class="c">Varia</div><div class="b y">Sim</div>
+      <div class="k" role="rowheader">Proteção contra algas</div><div class="c x">Não</div><div class="b y">Sim</div>
       <div class="k" role="rowheader">Tecnologia</div><div class="c">Convencional</div><div class="b y">Nanotecnologia de prata (Ag+)</div>
       <div class="k" role="rowheader">Compatibilidade</div><div class="c">Só aquela fórmula</div><div class="b y">Qualquer tinta à base d'água</div>
-      <div class="k" role="rowheader">Durabilidade</div><div class="c">Média</div><div class="b y">3 a 5 anos em ambientes internos</div>
+      <div class="k" role="rowheader">Durabilidade</div><div class="c x">Baixa</div><div class="b y">Alta durabilidade</div>
       <div class="k" role="rowheader">Escolha de cor e marca</div><div class="c x">Restrita</div><div class="b y">Livre</div>
       <div class="k" role="rowheader">Tinta que já tem antimofo</div><div class="c">—</div><div class="b y">Compatível: as proteções se somam</div>
     </div>
@@ -999,7 +1007,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow rv">Onde usar</span>
-      <h2 class="h2 rv d1">Ideal para <em>qualquer ambiente interno</em></h2>
+      <h2 class="h2 rv d1">Ideal para <em>qualquer ambiente</em></h2>
     </div>
     <div class="filters rv" role="group" aria-label="Filtrar ambientes">
       <button aria-pressed="true" data-f="all">Todos</button>
@@ -1153,7 +1161,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
               <g font-family="DM Sans" font-weight="700" font-size="11.5">
                 <rect x="318" y="102" width="132" height="24" rx="12" fill="#fff" stroke="#DDE2F0"/><text x="384" y="118" text-anchor="middle" fill="#12152E">Nanotecnologia de prata</text><path d="M342 126L292 162" stroke="#2E3192" stroke-width="1.5"/>
                 <text x="42" y="230" fill="#fff">Reboco / parede</text>
-                <text x="438" y="230" fill="#fff" text-anchor="end">Filme seco</text>
+                <rect x="96" y="102" width="92" height="24" rx="12" fill="#fff" stroke="#DDE2F0"/><text x="142" y="118" text-anchor="middle" fill="#12152E">Filme seco</text><path d="M142 126L150 158" stroke="#2E3192" stroke-width="1.5"/>
               </g>
             </g>
 
@@ -1331,12 +1339,12 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
         <p style="color:var(--muted);font-size:14.5px;margin-bottom:20px">Ofereça o BMAX Defense junto com a tinta que o cliente já escolheu, de qualquer marca.</p>
         <div class="bars" id="bars">
           <div class="bar"><span>Venda só da tinta</span><div class="tr"><i data-w="100"></i></div><strong>100%</strong></div>
-          <div class="bar bm"><span>Tinta + BMAX Defense</span><div class="tr"><i data-w="115"></i></div><strong>+10 a 15%</strong></div>
+          <div class="bar bm"><span>Tinta + BMAX Defense</span><div class="tr"><i data-w="120"></i></div><strong>+20%</strong></div>
         </div>
         <p style="color:var(--muted);font-size:12.5px;margin-top:14px">Referência média. O percentual varia conforme a marca, a linha e o preço da tinta.</p>
       </div>
       <div class="pc-cta">
-        <div class="res-big">+10–15%<small>no ticket médio de cada galão ou lata vendida</small></div>
+        <div class="res-big">+20%<small>no ticket médio de cada galão ou lata vendida</small></div>
         <a class="btn btn-brand" href="#cadastro">Quero revender</a>
       </div>
     </div>
@@ -1352,13 +1360,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
         </ul>
       </div>
       <form class="lf rv d1" id="leadForm" novalidate>
-        <fieldset class="full">
-          <legend>Você é</legend>
-          <div class="seg">
-            <label><input type="radio" name="tipo" value="PJ" checked><span>Empresa (CNPJ)</span></label>
-            <label><input type="radio" name="tipo" value="PF"><span>Pessoa física (CPF)</span></label>
-          </div>
-        </fieldset>
+        <input type="hidden" name="tipo" value="PJ">
         <label class="full">Nome completo<input name="nome" autocomplete="name" required></label>
         <label class="full" id="empWrap">Razão social / nome da loja<input name="empresa" autocomplete="organization"></label>
         <label><span id="docLbl">CNPJ</span><input name="doc" inputmode="numeric" required placeholder="00.000.000/0000-00"></label>
@@ -1387,9 +1389,9 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
       <details class="rv"><summary>Funciona com qualquer marca de tinta?</summary><p>Sim, com qualquer tinta à base d'água: acrílica, látex (PVA), vinil-acrílica, esmaltes e texturas aquosas, de qualquer marca e linha (premium, standard ou econômica). Não é indicado para tintas à base de solvente.</p></details>
       <details class="rv"><summary>Contra o que o BMAX Defense protege?</summary><p>A parede pintada fica protegida contra a proliferação de fungos, bactérias, mofo, bolor e algas. A eficácia foi testada em laboratório conforme normas internacionais, com o produto já misturado na tinta.</p></details>
       <details class="rv"><summary>Muda a cor, o cheiro ou o acabamento?</summary><p>Não. BMAX Defense não altera cor, brilho, textura, rendimento nem o tempo de secagem. E não tem cheiro.</p></details>
-      <details class="rv"><summary>Posso aplicar em uma parede que já tem mofo?</summary><p>Não diretamente. BMAX Defense é <b>preventivo</b>: ele protege a nova camada de tinta, mas não remove o mofo que já existe. Antes de pintar, limpe e trate bem a área afetada e corrija a origem da umidade (infiltração, vazamento, falta de ventilação). É como cuidar de um machucado: primeiro se limpa, depois se protege. Pintar por cima do mofo, sem limpar, compromete o resultado.</p></details>
+      <details class="rv"><summary>Posso aplicar em uma parede que já tem mofo?</summary><p>Sim. Antes de pintar, limpe e trate bem a área afetada e corrija a origem da umidade (infiltração, vazamento, falta de ventilação). Depois é só adicionar o BMAX Defense na tinta e pintar: a nova camada fica protegida contra a volta do mofo, de fungos, bactérias, bolor e algas.</p></details>
       <details class="rv"><summary>Posso usar em tinta que já tem antimofo?</summary><p>Sim. BMAX Defense não anula o antimofo que já vem na tinta: as duas proteções se somam.</p></details>
-      <details class="rv"><summary>Quanto tempo dura a proteção?</summary><p>Em ambientes internos, de 3 a 5 anos. A prata não evapora e tem estabilidade química, então segue ativa na resina enquanto a película de tinta estiver íntegra.</p></details>
+      <details class="rv"><summary>Quanto tempo dura a proteção?</summary><p>Em ambientes internos livres de umidade excessiva, a proteção pode chegar de 3 a 5 anos. A prata não evapora e tem estabilidade química, então segue ativa na resina enquanto a película de tinta estiver íntegra.</p></details>
       <details class="rv"><summary>Quanto devo usar?</summary><p>1% sobre o peso total da tinta. O frasco de 36 g é para um galão de 3,6 L e o frasco de 180 g é para uma lata de 18 L. Para outras quantidades, combine os frascos de acordo com o volume de tinta.</p></details>
       <details class="rv"><summary>Qual a validade e como armazenar?</summary><p>O frasco fechado de BMAX Defense tem validade de <b>24 meses</b> a partir da fabricação. Essa validade é do aditivo concentrado, não da tinta depois de misturada. Guarde entre 10 °C e 30 °C, no frasco original e ao abrigo da luz. Depois de aberto, use todo o conteúdo. A tinta já preparada segue as orientações do fabricante da tinta.</p></details>
       <details class="rv"><summary>É seguro para crianças, idosos e pets?</summary><p>Depois de seca, a parede pintada pode ser usada normalmente. Durante o manuseio do produto concentrado, use luvas, evite contato com pele e olhos e mantenha o frasco fora do alcance de crianças e animais.</p></details>
@@ -1408,6 +1410,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
       <div class="contact-row rv d3">
         <a class="btn btn-primary" href="#comprar">Comprar online</a>
         <a class="btn btn-ghost" data-wa="Olá! Quero saber mais sobre o BMAX Defense." href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>(11) 99983-9392</a>
+        <a class="btn btn-ig" href="https://instagram.com/bmaxdefense" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>Siga @bmaxdefense</a>
         </div>
     </div>
     <div class="stack rv d2">
@@ -1429,9 +1432,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
         <h5>Contato</h5>
         <ul>
           <li><a data-wa="Olá! Quero saber mais sobre o BMAX Defense." href="#">WhatsApp (11) 99983-9392</a></li>
-          <li><a href="tel:+551140287144">Telefone (11) 4028-7144</a></li>
           <li><a href="mailto:bmaxdefense@gmail.com">bmaxdefense@gmail.com</a></li>
-          <li><a href="https://instagram.com/bmaxdefense" target="_blank" rel="noopener">Instagram @bmaxdefense</a></li>
+          <li><a class="ig-link" href="https://instagram.com/bmaxdefense" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg>@bmaxdefense</a></li>
         </ul>
       </div>
       <div>
@@ -1452,10 +1454,12 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
   </div>
 </footer>
 
+<a class="ig-float" href="https://instagram.com/bmaxdefense" target="_blank" rel="noopener" aria-label="Instagram @bmaxdefense"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg></a>
 <a class="wa-float" data-wa="Olá! Vim pelo site e quero saber mais sobre o BMAX Defense." href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
 <div class="wa-bubble" id="waBubble">Dúvidas? Fale com a gente 👋</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></symbol>
 </svg>
 
@@ -1620,7 +1624,7 @@ function fitCanvas(c){ const r = c.getBoundingClientRect(); c.width = Math.max(1
 /* ---------- SOLUTION: compare + colors ---------- */
 (function compare(){
   const cmp = $('#compare'), range = $('#compareRange'), mold = $('#moldCanvas'), clean = $('#cleanCanvas');
-  const colors = [['Areia','#E9E4DA'],['Branco Gelo','#F4F3EE'],['Azul Sereno','#BFD3EA'],['Verde Sálvia','#C6D3BF'],['Lavanda','#D6CCE8'],['Pêssego','#F2D2BE'],['Amarelo Suave','#F3E3A8'],['Cinza Urbano','#B9BCC3']];
+  const colors = [['Areia','#E9E4DA'],['Branco Gelo','#F4F3EE'],['Azul Sereno','#BFD3EA'],['Verde Sálvia','#C6D3BF'],['Lavanda','#D6CCE8'],['Pêssego','#F2D2BE'],['Amarelo Suave','#F3E3A8'],['Cinza Urbano','#B9BCC3'],['Cinza Chumbo','#4A4F57'],['Verde Militar','#4B5A3C'],['Azul Petróleo','#24495A'],['Terracota','#9C4A2F']];
   const sw = $('#swatches'), name = $('#colorName');
   colors.forEach(([n, hex], i) => { const b = document.createElement('button'); b.className = 'sw'; b.style.background = hex; b.setAttribute('aria-pressed', i===0); b.setAttribute('aria-label', n); b.title = n;
     b.onclick = () => { $$('.sw', sw).forEach(x => x.setAttribute('aria-pressed', x===b)); cmp.style.setProperty('--wall', hex); name.textContent = n + ' · cor inalterada'; }; sw.appendChild(b); });
@@ -1802,7 +1806,7 @@ $$('[data-buy]').forEach(a => {
 
 /* ---------- PRICE BARS ---------- */
 (function bars(){
-  const b = $('#bars'), max = 115;
+  const b = $("#bars"), max = 120;
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ $$('i', b).forEach((el,i) => setTimeout(() => el.style.width = (el.dataset.w/max*100) + '%', i*150)); o.disconnect(); } }, {threshold:.5}).observe(b);
 })();
 
