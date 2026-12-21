@@ -692,6 +692,13 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .ig-float:hover{transform:translateY(-2px) scale(1.05)}.ig-float svg{width:26px;height:26px}
 .swatches{grid-template-columns:repeat(6,1fr)}
 @media (max-width:560px){.swatches{grid-template-columns:repeat(4,1fr)}}
+
+/* Ajuste mobile do cadastro de revenda: colunas não estouram a tela */
+.lead-form{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.lf-intro ul{padding:0}
+.lf>*{min-width:0}
+@media (max-width:900px){.lead-form{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.lf{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
