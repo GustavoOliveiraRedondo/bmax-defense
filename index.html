@@ -404,6 +404,12 @@ section{position:relative}
 .pk-body li{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--muted)}
 .pk-body li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--paint);color:var(--navy-950);font-size:11px;font-weight:900}
 .pk-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:6px;padding-top:18px;border-top:1px dashed var(--line)}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:#fff;overflow:hidden;box-shadow:0 6px 16px -12px rgba(15,19,73,.5)}
+.qty button{width:42px;height:46px;border:0;background:transparent;font:800 22px/1 var(--display);color:var(--brand);transition:background .2s}
+.qty button:hover{background:var(--paper)}
+.qty input{width:46px;height:46px;border:0;border-inline:1px solid var(--line);text-align:center;font:800 18px/1 var(--display);color:var(--ink);background:transparent;-moz-appearance:textfield;appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.qty input:focus{outline:2px solid var(--brand-500);outline-offset:-2px}
 .ship{display:inline-flex;align-items:center;gap:8px;font:800 14px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--ok)}
 .pk-b2b{margin-top:22px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding:clamp(20px,3vw,28px) clamp(22px,3vw,34px);border-radius:24px;background:linear-gradient(135deg,var(--navy-900),#1C1470);color:#fff}
 .pk-b2b b{display:block;font:850 22px/1.1 var(--display);text-transform:uppercase}
@@ -1258,6 +1264,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
           </ul>
           <div class="pk-foot">
             <span class="ship"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Frete grátis</span>
+            <div class="qty" data-qty="36" role="group" aria-label="Quantidade de frascos"><button type="button" data-d="-1" aria-label="Diminuir quantidade">−</button><input type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Quantidade de frascos de 36 g"><button type="button" data-d="1" aria-label="Aumentar quantidade">+</button></div>
             <a class="btn btn-primary" data-buy="36" href="#">Comprar agora</a>
           </div>
         </div>
@@ -1305,6 +1312,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
           </ul>
           <div class="pk-foot">
             <span class="ship"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Frete grátis</span>
+            <div class="qty" data-qty="180" role="group" aria-label="Quantidade de frascos"><button type="button" data-d="-1" aria-label="Diminuir quantidade">−</button><input type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Quantidade de frascos de 180 g"><button type="button" data-d="1" aria-label="Aumentar quantidade">+</button></div>
             <a class="btn btn-primary" data-buy="180" href="#">Comprar agora</a>
           </div>
         </div>
@@ -1724,7 +1732,18 @@ function fitCanvas(c){ const r = c.getBoundingClientRect(); c.width = Math.max(1
 const CHECKOUT = { '36': 'https://bmax2.pay.yampi.com.br/r/8AD52Z17CN', '180': 'https://bmax2.pay.yampi.com.br/r/5DS5JU6AWI' };
 $$('[data-buy]').forEach(a => {
   const k = a.dataset.buy, url = CHECKOUT[k];
-  a.href = url || waLink('Olá! Quero comprar o frasco de ' + k + ' g do BMAX Defense (frete grátis).');
+  const box = document.querySelector('.qty[data-qty="' + k + '"]'), inp = box && box.querySelector('input');
+  const q = () => Math.min(99, Math.max(1, parseInt(inp && inp.value, 10) || 1));
+  const upd = () => {
+    const n = q(); if (inp) inp.value = n;
+    a.href = url ? url + (n > 1 ? ':' + n : '') : waLink('Olá! Quero comprar ' + n + ' frasco' + (n > 1 ? 's' : '') + ' de ' + k + ' g do BMAX Defense (frete grátis).');
+  };
+  if (box){
+    box.addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; inp.value = q() + Number(b.dataset.d); upd(); });
+    inp.addEventListener('input', () => { if (inp.value !== '') upd(); });
+    inp.addEventListener('change', upd);
+  }
+  upd();
   a.target = '_blank'; a.rel = 'noopener';
 });
 
