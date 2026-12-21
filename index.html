@@ -1721,7 +1721,7 @@ function fitCanvas(c){ const r = c.getBoundingClientRect(); c.width = Math.max(1
 /* ---------- COMPRA ONLINE ---------- */
 /* Cole aqui os links do checkout quando a plataforma estiver pronta.
    Enquanto estiverem vazios, o botão abre o WhatsApp com o pedido. */
-const CHECKOUT = { '36': '', '180': '' };
+const CHECKOUT = { '36': 'https://bmax2.pay.yampi.com.br/r/8AD52Z17CN', '180': 'https://bmax2.pay.yampi.com.br/r/5DS5JU6AWI' };
 $$('[data-buy]').forEach(a => {
   const k = a.dataset.buy, url = CHECKOUT[k];
   a.href = url || waLink('Olá! Quero comprar o frasco de ' + k + ' g do BMAX Defense (frete grátis).');
